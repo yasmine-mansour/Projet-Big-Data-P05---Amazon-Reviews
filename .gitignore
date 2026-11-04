@@ -1,0 +1,7 @@
+data/
+logs/
+.venv/
+target/
+__pycache__/
+.env
+*.gz
