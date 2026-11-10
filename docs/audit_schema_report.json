@@ -1,0 +1,63 @@
+{
+  "fichier": "Appliances.jsonl.gz",
+  "lignes_lues": 2128605,
+  "lignes_conformes_criteres_provisoires": 2128605,
+  "lignes_avec_anomalies": 0,
+  "motifs_d_anomalie": {},
+  "produits_distincts_avec_parent_asin": 94319,
+  "champs": {
+    "rating": 2128605,
+    "title": 2128605,
+    "text": 2128605,
+    "images": 2128605,
+    "asin": 2128605,
+    "parent_asin": 2128605,
+    "user_id": 2128605,
+    "timestamp": 2128605,
+    "helpful_vote": 2128605,
+    "verified_purchase": 2128605
+  },
+  "notes": {
+    "1.0": 250453,
+    "2.0": 79664,
+    "3.0": 104047,
+    "4.0": 208216,
+    "5.0": 1486225
+  },
+  "timestamp_types": {
+    "millisecondes": 2128605
+  },
+  "dates": {
+    "millisecondes": [
+      "2000-10-23",
+      "2023-09-12"
+    ]
+  },
+  "avis_par_annee": {
+    "2000": 1,
+    "2002": 1,
+    "2003": 8,
+    "2004": 16,
+    "2005": 80,
+    "2006": 182,
+    "2007": 621,
+    "2008": 883,
+    "2009": 1539,
+    "2010": 3537,
+    "2011": 7636,
+    "2012": 15219,
+    "2013": 43618,
+    "2014": 77353,
+    "2015": 122696,
+    "2016": 153916,
+    "2017": 169785,
+    "2018": 189599,
+    "2019": 261004,
+    "2020": 311251,
+    "2021": 345120,
+    "2022": 299487,
+    "2023": 125053
+  },
+  "fichier_tronque_ou_corrompu": null,
+  "pic_memoire_python_mo": 10.0
+}
