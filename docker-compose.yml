@@ -1,0 +1,54 @@
+name: p05
+
+x-hadoop: &hadoop
+  image: apache/hadoop:3.3.6
+  env_file: [./config/hadoop.env]
+
+services:
+  namenode:
+    <<: *hadoop
+    hostname: namenode
+    command: ["hdfs", "namenode"]
+    environment:
+      ENSURE_NAMENODE_DIR: "/tmp/hadoop-root/dfs/name"
+    ports: ["9870:9870"]
+    volumes:
+      - nn-data:/tmp/hadoop-root
+      - ./data:/datasets:ro
+    mem_limit: 1g
+
+  datanode:
+    <<: *hadoop
+    command: ["hdfs", "datanode"]
+    volumes:
+      - dn-data:/tmp/hadoop-root
+    mem_limit: 1g
+
+  resourcemanager:
+    <<: *hadoop
+    hostname: resourcemanager
+    command: ["yarn", "resourcemanager"]
+    ports: ["8088:8088"]
+    mem_limit: 1g
+
+  nodemanager:
+    <<: *hadoop
+    command: ["yarn", "nodemanager"]
+    mem_limit: 4g
+
+  spark:
+    image: apache/spark:3.5.3
+    profiles: ["lakehouse"]
+    command: ["sleep", "infinity"]
+    environment:
+      HADOOP_USER_NAME: hadoop
+    volumes:
+      - ./conf:/opt/p05/conf:ro
+      - ./sql:/opt/p05/sql:ro
+      - ivy-cache:/tmp/ivy
+    mem_limit: 3g
+
+volumes:
+  nn-data:
+  dn-data:
+  ivy-cache:
