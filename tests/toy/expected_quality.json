@@ -1,0 +1,8 @@
+{
+  "lignes_lues": 17,
+  "lignes_sans_parent_asin_exploitable": {"ligne_vide": 1, "json_invalide": 1, "json_non_objet": 1, "parent_asin_absent": 1},
+  "lignes_hors_selection": 0,
+  "lignes_dans_selection": 13,
+  "rejets_dans_selection": {"doublon_exact": 1, "rating_invalide": 1, "texte_vide": 1, "texte_vide_apres_nettoyage": 1, "timestamp_invalide": 1, "date_future": 1},
+  "avis_conserves": 7
+}

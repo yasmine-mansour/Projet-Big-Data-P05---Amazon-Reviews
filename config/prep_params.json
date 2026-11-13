@@ -1,0 +1,9 @@
+{
+  "prep_version": "v1",
+  "selection": {"unit": "parent_asin", "salt": "p05-v1", "buckets": 10000},
+  "min_token_length": 3,
+  "max_token_length": 30,
+  "drop_pure_numbers": true,
+  "keep_negations": ["no", "not", "nor", "never", "none"],
+  "stopwords_file": "config/stopwords_en.txt"
+}

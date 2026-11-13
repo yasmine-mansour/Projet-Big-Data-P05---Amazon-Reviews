@@ -1,0 +1,17 @@
+{"rating": 5.0, "title": "Great fridge", "text": "Quiet and reliable. Works great!", "images": [], "asin": "TOYA", "parent_asin": "TOYA", "user_id": "TOY_USER_1", "timestamp": 1676030400000, "helpful_vote": 0, "verified_purchase": true}
+{"rating": 4.0, "title": "Good", "text": "Delivery was fast; the fridge is quiet.", "images": [], "asin": "TOYA", "parent_asin": "TOYA", "user_id": "TOY_USER_2", "timestamp": 1676894400000, "helpful_vote": 0, "verified_purchase": true}
+{"rating": 2.0, "title": "Noisy", "text": "Doesn't work. It's too noisy and I can't sleep<br />not recommended 2 stars", "images": [], "asin": "TOYA", "parent_asin": "TOYA", "user_id": "TOY_USER_3", "timestamp": 1678017600000, "helpful_vote": 0, "verified_purchase": true}
+{"rating": 3.0, "title": "Okay", "text": "Size is small but the price is fine.", "images": [], "asin": "TOYB", "parent_asin": "TOYB", "user_id": "TOY_USER_4", "timestamp": 1676376000000, "helpful_vote": 0, "verified_purchase": true}
+{"rating": 1.0, "title": "Broke", "text": "Broke after 3 weeks. Never again!", "images": [], "asin": "TOYB", "parent_asin": "TOYB", "user_id": "TOY_USER_5", "timestamp": 1680350400000, "helpful_vote": 0, "verified_purchase": true}
+{"rating": 5.0, "title": "Love it", "text": "Easy to clean, easy to use.", "images": [], "asin": "TOYC", "parent_asin": "TOYC", "user_id": "TOY_USER_6", "timestamp": 1678881600000, "helpful_vote": 0, "verified_purchase": true}
+{"rating": 4.0, "title": "Simple", "text": "Easy install, works well.", "images": [], "asin": "TOYC-V2", "parent_asin": "TOYC", "user_id": "TOY_USER_7", "timestamp": 1680004800, "helpful_vote": 0, "verified_purchase": true}
+{"rating": 5.0, "title": "Great fridge", "text": "Quiet and reliable. Works great!", "images": [], "asin": "TOYA", "parent_asin": "TOYA", "user_id": "TOY_USER_1", "timestamp": 1676030400000, "helpful_vote": 0, "verified_purchase": true}
+{"rating": 4.0, "title": "oops"
+{"rating": 4.0, "title": "x", "text": "y", "images": [], "asin": "TOYA", "user_id": "TOY_USER_1", "timestamp": 1672574400000, "helpful_vote": 0, "verified_purchase": true}
+{"rating": 6.0, "title": "Too high", "text": "Rating out of range", "images": [], "asin": "TOYA", "parent_asin": "TOYA", "user_id": "TOY_USER_8", "timestamp": 1672660800000, "helpful_vote": 0, "verified_purchase": true}
+{"rating": 3.0, "title": "", "text": "   ", "images": [], "asin": "TOYB", "parent_asin": "TOYB", "user_id": "TOY_USER_9", "timestamp": 1672747200000, "helpful_vote": 0, "verified_purchase": true}
+{"rating": 3.0, "title": "", "text": "It is a!!!", "images": [], "asin": "TOYC", "parent_asin": "TOYC", "user_id": "TOY_USER_10", "timestamp": 1672833600000, "helpful_vote": 0, "verified_purchase": true}
+{"rating": 3.0, "title": "Bad date", "text": "Timestamp is a string", "images": [], "asin": "TOYA", "parent_asin": "TOYA", "user_id": "TOY_USER_11", "timestamp": "2023-01-01", "helpful_vote": 0, "verified_purchase": true}
+{"rating": 3.0, "title": "Future", "text": "Date in the future", "images": [], "asin": "TOYB", "parent_asin": "TOYB", "user_id": "TOY_USER_12", "timestamp": 4000000000, "helpful_vote": 0, "verified_purchase": true}
+
+[1, 2, 3]

@@ -1,0 +1,16 @@
+{
+  "dataset": "Amazon Reviews 2023 (McAuley Lab, UC San Diego)",
+  "category": "Appliances",
+  "portal": "https://amazon-reviews-2023.github.io/main.html",
+  "source_url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/Appliances.jsonl.gz",
+  "download_date_utc": "2026-11-11",
+  "size_bytes": 0,
+  "sha256": "150f209befceaa6f837abc997065b2d251034bbbda19bebc4ad56dac779730c2",
+  "lines_total": 0,
+  "format": "JSON Lines compresse (gzip), un avis par ligne",
+  "terms_of_use": "A verifier sur le portail avant toute redistribution ; usage pedagogique",
+  "hdfs_path": "/p05/bronze/amazon_reviews_2023/appliances/raw/Appliances.jsonl.gz",
+  "hdfs_snapshot": "s0_ingestion",
+  "hadoop_version": "3.3.6",
+  "prepared_by": ["Yasmine Mansour", "Senda Ismail"]
+}
