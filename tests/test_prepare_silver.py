@@ -1,4 +1,5 @@
 import gzip
+import importlib.util
 import json
 import os
 import shutil
@@ -17,6 +18,11 @@ def read_text(path):
     with open(path, encoding="utf-8") as f:
         return f.read()
 
+def load_module():
+    spec = importlib.util.spec_from_file_location("prepare_silver", SCRIPT)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 def actual_rows(path):
     """Sorties reelles (TSV) : on retire la colonne review_key (empreinte)."""
@@ -108,6 +114,43 @@ class PrepareSilverTest(unittest.TestCase):
         self.assertFalse(os.path.exists(self.out("bad")))
         self.assertFalse(os.path.exists(self.out("bad") + ".tmp"))
 
+    def test_texts_tsv_matches_expected_table(self):
+        self.run_script(TOY_FILE)
+        got = actual_rows(os.path.join(self.out(), "texts.tsv"))
+        exp = expected_rows(os.path.join(TOY, "expected_texts.txt"))
+        self.assertEqual(got, exp)
 
+    def test_texts_tsv_has_clean_fields_and_no_user_id(self):
+        self.run_script(TOY_FILE)
+        text = read_text(os.path.join(self.out(), "texts.tsv"))
+        for line in text.splitlines():
+            self.assertEqual(len(line.split("\t")), 8)
+        self.assertNotIn("TOY_USER", text)
+        self.assertNotIn("<br", text)
+
+    def test_quality_report_counts_splits_and_classes(self):
+        self.run_script(TOY_FILE)
+        q = json.loads(read_text(os.path.join(self.out(), "quality_report.json")))
+        self.assertEqual(sum(q["avis_par_jeu"].values()), q["avis_conserves"])
+        self.assertEqual(sum(q["classes_par_jeu"].values()), q["avis_conserves"])
+
+    def test_split_rule_is_deterministic_and_roughly_80_10_10(self):
+        mod = load_module()
+        cfg = {"salt": "p05-split-v1", "train_max": 8000, "val_max": 9000}
+        ids = [f"B0{n:08d}" for n in range(20000)]
+        counts = {"train": 0, "val": 0, "test": 0}
+        for pa in ids:
+            sp = mod.split_of(pa, cfg, 10000)
+            self.assertEqual(sp, mod.split_of(pa, cfg, 10000))
+            counts[sp] += 1
+        for name, share in (("train", 0.80), ("val", 0.10), ("test", 0.10)):
+            self.assertAlmostEqual(counts[name] / len(ids), share, delta=0.02)
+
+    def test_label3_matches_mr3_classes(self):
+        mod = load_module()
+        got = [mod.label3(r) for r in (1.0, 2.0, 3.0, 4.0, 5.0)]
+        self.assertEqual(got, ["low", "low", "neutral", "high", "high"])
+
+        
 if __name__ == "__main__":
     unittest.main()

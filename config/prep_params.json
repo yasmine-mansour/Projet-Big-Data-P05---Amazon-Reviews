@@ -1,6 +1,8 @@
 {
   "prep_version": "v1",
+  "text_version": "v1",
   "selection": {"unit": "parent_asin", "salt": "p05-v1", "buckets": 10000},
+  "split": {"salt": "p05-split-v1", "train_max": 8000, "val_max": 9000},
   "min_token_length": 3,
   "max_token_length": 30,
   "drop_pure_numbers": true,

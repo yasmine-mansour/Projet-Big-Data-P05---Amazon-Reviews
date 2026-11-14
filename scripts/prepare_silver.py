@@ -1,3 +1,23 @@
+#!/usr/bin/env python3
+"""prepare_silver.py - extracteur silver P05 (lecture en streaming, ni Spark ni Pandas).
+
+Lit les avis JSONL(.gz), selectionne des produits de facon deterministe (hachage de
+parent_asin), valide, deduplique, nettoie (regles NLP versionnees) et ecrit dans
+<out-root>/<run-id>/ :
+  tokens.tsv         review_key <TAB> parent_asin <TAB> tokens separes par des espaces   (MR1/MR2)
+  ratings.tsv        review_key <TAB> parent_asin <TAB> YYYY-MM <TAB> rating             (MR3)
+  texts.tsv          review_key, parent_asin, split, month, rating, label3, title, text  (modeles)
+  manifest.json      parametres, versions, comptes, empreintes SHA256 des sorties
+  quality_report.json  compteurs de rejets par motif et controles d'invariants
+
+Aucune statistique distribuee n'est calculee ici : MR1/MR2/MR3 (Java) s'en chargent.
+N'ecrit jamais user_id. Refuse d'ecraser un run existant. Un run interrompu ne laisse
+aucun dossier de sortie valide (ecriture dans <run-id>.tmp puis renommage).
+
+Exemple :
+  py scripts\\prepare_silver.py data\\raw\\Appliances.jsonl.gz --level dev --rate 0.02 ^
+     --out-root data\\silver --input-sha256 <SHA256>
+"""
 import argparse
 import collections
 import datetime
@@ -14,12 +34,13 @@ import sys
 import time
 import unicodedata
 
-SCRIPT_VERSION = "1.0.0"
+SCRIPT_VERSION = "1.1.0"
 TS_SEC = (6.3e8, 4.1e9)     # 1990 .. 2099 en secondes
 TS_MS = (6.3e11, 4.1e12)    # idem en millisecondes
 TAG_RE = re.compile(r"<[^>]*>")
 URL_RE = re.compile(r"https?://\S+|www\.\S+")
 TOKEN_RE = re.compile(r"[^\W_]+")
+WS_RE = re.compile(r"\s+")
 ASIN_RE = re.compile(r"[A-Za-z0-9_\-]+")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -64,6 +85,29 @@ def tokenize(text, params, stop, neg):
             continue
         out.append(tok)
     return out
+
+
+def minimal_text(s):
+    """Texte peu transforme pour les modeles : HTML retire, casse et ponctuation conservees."""
+    t = html.unescape(s)
+    t = TAG_RE.sub(" ", t)
+    t = unicodedata.normalize("NFKC", t)
+    return WS_RE.sub(" ", t).strip()
+
+
+def split_of(parent_asin, cfg, buckets):
+    """Jeu d'appartenance determine par le produit : un produit n'est jamais dans deux jeux."""
+    b = bucket_of(parent_asin, cfg["salt"], buckets)
+    if b < cfg["train_max"]:
+        return "train"
+    if b < cfg["val_max"]:
+        return "val"
+    return "test"
+
+
+def label3(rating):
+    """Classe de notation (etiquette proxy) : low < 2.5 <= neutral < 3.5 <= high."""
+    return "low" if rating < 2.5 else ("neutral" if rating < 3.5 else "high")
 
 
 def to_month(ts, now):
@@ -141,11 +185,16 @@ def main():
 
     tokens_path = os.path.join(tmp_dir, "tokens.tsv")
     ratings_path = os.path.join(tmp_dir, "ratings.tsv")
+    texts_path = os.path.join(tmp_dir, "texts.tsv")
+    split_reviews = collections.Counter()
+    split_products = collections.defaultdict(set)
+    label_counts = collections.Counter()
     opener = gzip.open if a.input.endswith(".gz") else open
     try:
         with opener(a.input, "rb") as fin, \
                 open(tokens_path, "w", encoding="utf-8", newline="\n") as ft, \
-                open(ratings_path, "w", encoding="utf-8", newline="\n") as fr:
+                open(ratings_path, "w", encoding="utf-8", newline="\n") as fr, \
+                open(texts_path, "w", encoding="utf-8", newline="\n") as fx:
             for raw in fin:
                 lines_read += 1
                 if not raw.strip():
@@ -211,6 +260,14 @@ def main():
                 key = digest[:16]
                 ft.write(f"{key}\t{pa}\t{' '.join(toks)}\n")
                 fr.write(f"{key}\t{pa}\t{month}\t{float(rt):.1f}\n")
+                sp = split_of(pa, params["split"], buckets)
+                lb = label3(float(rt))
+                title_t = minimal_text(r["title"]) if isinstance(r.get("title"), str) else ""
+                body_t = minimal_text(r["text"]) if isinstance(r.get("text"), str) else ""
+                fx.write(f"{key}\t{pa}\t{sp}\t{month}\t{float(rt):.1f}\t{lb}\t{title_t}\t{body_t}\n")
+                split_reviews[sp] += 1
+                split_products[sp].add(pa)
+                label_counts[f"{sp}/{lb}"] += 1
                 per_product[pa] += 1
                 kept += 1
     except (EOFError, OSError, ValueError) as e:
@@ -228,6 +285,9 @@ def main():
         "lignes_dans_selection": in_selection,
         "rejets_dans_selection": dict(rej),
         "avis_conserves": kept,
+        "avis_par_jeu": dict(split_reviews),
+        "produits_par_jeu": {k: len(v) for k, v in split_products.items()},
+        "classes_par_jeu": dict(label_counts),
         "invariants_ok": True,
         "produits_vus_dans_le_fichier": len(all_products),
         "produits_selectionnes": len(selected_products),
@@ -259,7 +319,7 @@ def main():
         "N_reviews": kept,
         "outputs": {n: {"size_bytes": os.path.getsize(os.path.join(tmp_dir, n)),
                         "sha256": sha256_file(os.path.join(tmp_dir, n))}
-                    for n in ("tokens.tsv", "ratings.tsv", "quality_report.json")},
+                    for n in ("tokens.tsv", "ratings.tsv", "texts.tsv", "quality_report.json")},
         "python": platform.python_version(),
         "started_utc": started,
         "finished_utc": utc_now_iso(),

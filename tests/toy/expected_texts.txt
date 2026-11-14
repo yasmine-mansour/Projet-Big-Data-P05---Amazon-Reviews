@@ -1,0 +1,7 @@
+TOYA|train|2023-02|5.0|high|Great fridge|Quiet and reliable. Works great!
+TOYA|train|2023-02|4.0|high|Good|Delivery was fast; the fridge is quiet.
+TOYA|train|2023-03|2.0|low|Noisy|Doesn't work. It's too noisy and I can't sleep not recommended 2 stars
+TOYB|train|2023-02|3.0|neutral|Okay|Size is small but the price is fine.
+TOYB|train|2023-04|1.0|low|Broke|Broke after 3 weeks. Never again!
+TOYC|train|2023-03|5.0|high|Love it|Easy to clean, easy to use.
+TOYC|train|2023-03|4.0|high|Simple|Easy install, works well.
