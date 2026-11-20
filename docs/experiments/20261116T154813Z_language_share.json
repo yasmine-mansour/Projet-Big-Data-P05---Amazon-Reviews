@@ -1,0 +1,37 @@
+{
+  "texts_file": "texts.tsv",
+  "method": "part de mots vides anglais (heuristique)",
+  "threshold": 0.12,
+  "min_words": 8,
+  "reviews": 49965,
+  "undetermined": 8657,
+  "determinable": 41308,
+  "non_english_probable": 887,
+  "share_non_english": 0.021473,
+  "per_split": {
+    "val": {
+      "anglais_probable": 6670,
+      "indetermine": 1840,
+      "non_anglais_probable": 150
+    },
+    "train": {
+      "indetermine": 6381,
+      "anglais_probable": 31515,
+      "non_anglais_probable": 681
+    },
+    "test": {
+      "anglais_probable": 2236,
+      "indetermine": 436,
+      "non_anglais_probable": 56
+    }
+  },
+  "histogram": {
+    "[0.00,0.05)": 392,
+    "[0.05,0.10)": 185,
+    "[0.10,0.15)": 710,
+    "[0.15,0.20)": 522,
+    "[0.20,0.30)": 4114,
+    "[0.30,0.40)": 8689,
+    "[0.40,1.00)": 26696
+  }
+}

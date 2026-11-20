@@ -1,0 +1,509 @@
+{
+  "created_utc": "2026-11-16T15:19:10+00:00",
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "texts_file": "texts.tsv",
+  "sample_size": 2000,
+  "seed": 42,
+  "initial_gpu_state": {
+    "temp_c": 54.66,
+    "power_w": 10.25,
+    "sm_clock_mhz": 990.0
+  },
+  "versions": {
+    "python": "3.13.11",
+    "torch": "2.15.0+cu134"
+  },
+  "token_length_percentiles": {
+    "p50": 29,
+    "p90": 97,
+    "p95": 133,
+    "p99": 253
+  },
+  "embedding_benchmark": [
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "dtype": "fp32",
+      "max_seq_length": 128,
+      "batch_size": 32,
+      "gpu_before": {
+        "temp_c": 52.09,
+        "power_w": 20.69,
+        "sm_clock_mhz": 990.0
+      },
+      "status": "ok",
+      "seconds": 1.21,
+      "reviews_per_second": 1659.6,
+      "peak_gpu_mb": 159.4,
+      "gpu_after": {
+        "temp_c": 54.84,
+        "power_w": 25.95,
+        "sm_clock_mhz": 1747.0
+      }
+    },
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "dtype": "fp32",
+      "max_seq_length": 128,
+      "batch_size": 64,
+      "gpu_before": {
+        "temp_c": 54.84,
+        "power_w": 25.95,
+        "sm_clock_mhz": 1747.0
+      },
+      "status": "ok",
+      "seconds": 1.15,
+      "reviews_per_second": 1740.1,
+      "peak_gpu_mb": 232.2,
+      "gpu_after": {
+        "temp_c": 55.62,
+        "power_w": 32.81,
+        "sm_clock_mhz": 1192.0
+      }
+    },
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "dtype": "fp32",
+      "max_seq_length": 128,
+      "batch_size": 128,
+      "gpu_before": {
+        "temp_c": 55.44,
+        "power_w": 64.32,
+        "sm_clock_mhz": 1155.0
+      },
+      "status": "ok",
+      "seconds": 1.17,
+      "reviews_per_second": 1712.6,
+      "peak_gpu_mb": 377.8,
+      "gpu_after": {
+        "temp_c": 56.72,
+        "power_w": 34.77,
+        "sm_clock_mhz": 1192.0
+      }
+    },
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "dtype": "fp32",
+      "max_seq_length": 256,
+      "batch_size": 32,
+      "gpu_before": {
+        "temp_c": 57.34,
+        "power_w": 34.74,
+        "sm_clock_mhz": 1297.0
+      },
+      "status": "ok",
+      "seconds": 1.33,
+      "reviews_per_second": 1502.5,
+      "peak_gpu_mb": 223.0,
+      "gpu_after": {
+        "temp_c": 57.84,
+        "power_w": 35.19,
+        "sm_clock_mhz": 1342.0
+      }
+    },
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "dtype": "fp32",
+      "max_seq_length": 256,
+      "batch_size": 64,
+      "gpu_before": {
+        "temp_c": 57.5,
+        "power_w": 35.15,
+        "sm_clock_mhz": 1042.0
+      },
+      "status": "ok",
+      "seconds": 1.33,
+      "reviews_per_second": 1504.6,
+      "peak_gpu_mb": 355.0,
+      "gpu_after": {
+        "temp_c": 58.69,
+        "power_w": 34.34,
+        "sm_clock_mhz": 1162.0
+      }
+    },
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "dtype": "fp32",
+      "max_seq_length": 256,
+      "batch_size": 128,
+      "gpu_before": {
+        "temp_c": 59.03,
+        "power_w": 34.45,
+        "sm_clock_mhz": 1102.0
+      },
+      "status": "ok",
+      "seconds": 1.38,
+      "reviews_per_second": 1449.2,
+      "peak_gpu_mb": 623.4,
+      "gpu_after": {
+        "temp_c": 59.88,
+        "power_w": 38.56,
+        "sm_clock_mhz": 1170.0
+      }
+    },
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "dtype": "fp16",
+      "max_seq_length": 128,
+      "batch_size": 32,
+      "gpu_before": {
+        "temp_c": 58.19,
+        "power_w": 16.59,
+        "sm_clock_mhz": 1740.0
+      },
+      "status": "ok",
+      "seconds": 0.63,
+      "reviews_per_second": 3182.9,
+      "peak_gpu_mb": 82.3,
+      "gpu_after": {
+        "temp_c": 59.25,
+        "power_w": 33.26,
+        "sm_clock_mhz": 1717.0
+      }
+    },
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "dtype": "fp16",
+      "max_seq_length": 128,
+      "batch_size": 64,
+      "gpu_before": {
+        "temp_c": 59.56,
+        "power_w": 26.67,
+        "sm_clock_mhz": 1740.0
+      },
+      "status": "ok",
+      "seconds": 0.46,
+      "reviews_per_second": 4320.9,
+      "peak_gpu_mb": 118.2,
+      "gpu_after": {
+        "temp_c": 60.44,
+        "power_w": 34.3,
+        "sm_clock_mhz": 1635.0
+      }
+    },
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "dtype": "fp16",
+      "max_seq_length": 128,
+      "batch_size": 128,
+      "gpu_before": {
+        "temp_c": 60.44,
+        "power_w": 34.3,
+        "sm_clock_mhz": 1635.0
+      },
+      "status": "ok",
+      "seconds": 0.47,
+      "reviews_per_second": 4246.1,
+      "peak_gpu_mb": 191.6,
+      "gpu_after": {
+        "temp_c": 60.5,
+        "power_w": 33.62,
+        "sm_clock_mhz": 1387.0
+      }
+    },
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "dtype": "fp16",
+      "max_seq_length": 256,
+      "batch_size": 32,
+      "gpu_before": {
+        "temp_c": 60.44,
+        "power_w": 32.37,
+        "sm_clock_mhz": 1395.0
+      },
+      "status": "ok",
+      "seconds": 0.59,
+      "reviews_per_second": 3405.8,
+      "peak_gpu_mb": 113.9,
+      "gpu_after": {
+        "temp_c": 60.94,
+        "power_w": 33.63,
+        "sm_clock_mhz": 1657.0
+      }
+    },
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "dtype": "fp16",
+      "max_seq_length": 256,
+      "batch_size": 64,
+      "gpu_before": {
+        "temp_c": 61.53,
+        "power_w": 21.6,
+        "sm_clock_mhz": 1237.0
+      },
+      "status": "ok",
+      "seconds": 0.54,
+      "reviews_per_second": 3682.6,
+      "peak_gpu_mb": 181.1,
+      "gpu_after": {
+        "temp_c": 61.09,
+        "power_w": 32.98,
+        "sm_clock_mhz": 1462.0
+      }
+    },
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "dtype": "fp16",
+      "max_seq_length": 256,
+      "batch_size": 128,
+      "gpu_before": {
+        "temp_c": 60.75,
+        "power_w": 38.72,
+        "sm_clock_mhz": 1162.0
+      },
+      "status": "ok",
+      "seconds": 0.54,
+      "reviews_per_second": 3691.3,
+      "peak_gpu_mb": 317.5,
+      "gpu_after": {
+        "temp_c": 61.47,
+        "power_w": 31.25,
+        "sm_clock_mhz": 1387.0
+      }
+    },
+    {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "dtype": "fp32",
+      "max_seq_length": 128,
+      "batch_size": 32,
+      "gpu_before": {
+        "temp_c": 51.12,
+        "power_w": 12.74,
+        "sm_clock_mhz": 1410.0
+      },
+      "status": "ok",
+      "seconds": 2.16,
+      "reviews_per_second": 927.5,
+      "peak_gpu_mb": 567.1,
+      "gpu_after": {
+        "temp_c": 54.0,
+        "power_w": 37.68,
+        "sm_clock_mhz": 1275.0
+      }
+    },
+    {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "dtype": "fp32",
+      "max_seq_length": 128,
+      "batch_size": 64,
+      "gpu_before": {
+        "temp_c": 53.97,
+        "power_w": 29.28,
+        "sm_clock_mhz": 1747.0
+      },
+      "status": "ok",
+      "seconds": 2.19,
+      "reviews_per_second": 915.1,
+      "peak_gpu_mb": 639.8,
+      "gpu_after": {
+        "temp_c": 55.69,
+        "power_w": 36.88,
+        "sm_clock_mhz": 1267.0
+      }
+    },
+    {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "dtype": "fp32",
+      "max_seq_length": 128,
+      "batch_size": 128,
+      "gpu_before": {
+        "temp_c": 56.16,
+        "power_w": 38.09,
+        "sm_clock_mhz": 1072.0
+      },
+      "status": "ok",
+      "seconds": 2.21,
+      "reviews_per_second": 903.4,
+      "peak_gpu_mb": 785.1,
+      "gpu_after": {
+        "temp_c": 57.59,
+        "power_w": 38.34,
+        "sm_clock_mhz": 1177.0
+      }
+    },
+    {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "dtype": "fp32",
+      "max_seq_length": 256,
+      "batch_size": 32,
+      "gpu_before": {
+        "temp_c": 57.91,
+        "power_w": 36.24,
+        "sm_clock_mhz": 1110.0
+      },
+      "status": "ok",
+      "seconds": 2.61,
+      "reviews_per_second": 767.1,
+      "peak_gpu_mb": 638.1,
+      "gpu_after": {
+        "temp_c": 59.5,
+        "power_w": 36.29,
+        "sm_clock_mhz": 1357.0
+      }
+    },
+    {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "dtype": "fp32",
+      "max_seq_length": 256,
+      "batch_size": 64,
+      "gpu_before": {
+        "temp_c": 59.72,
+        "power_w": 36.29,
+        "sm_clock_mhz": 1065.0
+      },
+      "status": "ok",
+      "seconds": 2.58,
+      "reviews_per_second": 775.6,
+      "peak_gpu_mb": 762.7,
+      "gpu_after": {
+        "temp_c": 61.12,
+        "power_w": 37.14,
+        "sm_clock_mhz": 1215.0
+      }
+    },
+    {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "dtype": "fp32",
+      "max_seq_length": 256,
+      "batch_size": 128,
+      "gpu_before": {
+        "temp_c": 61.47,
+        "power_w": 36.52,
+        "sm_clock_mhz": 1057.0
+      },
+      "status": "ok",
+      "seconds": 2.68,
+      "reviews_per_second": 747.2,
+      "peak_gpu_mb": 1031.7,
+      "gpu_after": {
+        "temp_c": 62.69,
+        "power_w": 38.09,
+        "sm_clock_mhz": 1192.0
+      }
+    },
+    {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "dtype": "fp16",
+      "max_seq_length": 128,
+      "batch_size": 32,
+      "gpu_before": {
+        "temp_c": 60.59,
+        "power_w": 15.15,
+        "sm_clock_mhz": 345.0
+      },
+      "status": "ok",
+      "seconds": 0.92,
+      "reviews_per_second": 2184.9,
+      "peak_gpu_mb": 761.3,
+      "gpu_after": {
+        "temp_c": 62.91,
+        "power_w": 43.28,
+        "sm_clock_mhz": 1702.0
+      }
+    },
+    {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "dtype": "fp16",
+      "max_seq_length": 128,
+      "batch_size": 64,
+      "gpu_before": {
+        "temp_c": 62.91,
+        "power_w": 43.28,
+        "sm_clock_mhz": 1702.0
+      },
+      "status": "ok",
+      "seconds": 0.83,
+      "reviews_per_second": 2395.9,
+      "peak_gpu_mb": 797.9,
+      "gpu_after": {
+        "temp_c": 63.06,
+        "power_w": 34.15,
+        "sm_clock_mhz": 1500.0
+      }
+    },
+    {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "dtype": "fp16",
+      "max_seq_length": 128,
+      "batch_size": 128,
+      "gpu_before": {
+        "temp_c": 63.06,
+        "power_w": 34.15,
+        "sm_clock_mhz": 1500.0
+      },
+      "status": "ok",
+      "seconds": 0.84,
+      "reviews_per_second": 2386.9,
+      "peak_gpu_mb": 870.4,
+      "gpu_after": {
+        "temp_c": 63.34,
+        "power_w": 32.98,
+        "sm_clock_mhz": 1410.0
+      }
+    },
+    {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "dtype": "fp16",
+      "max_seq_length": 256,
+      "batch_size": 32,
+      "gpu_before": {
+        "temp_c": 63.56,
+        "power_w": 32.3,
+        "sm_clock_mhz": 1312.0
+      },
+      "status": "ok",
+      "seconds": 1.05,
+      "reviews_per_second": 1905.6,
+      "peak_gpu_mb": 795.9,
+      "gpu_after": {
+        "temp_c": 63.78,
+        "power_w": 31.09,
+        "sm_clock_mhz": 1612.0
+      }
+    },
+    {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "dtype": "fp16",
+      "max_seq_length": 256,
+      "batch_size": 64,
+      "gpu_before": {
+        "temp_c": 64.19,
+        "power_w": 31.17,
+        "sm_clock_mhz": 1132.0
+      },
+      "status": "ok",
+      "seconds": 1.01,
+      "reviews_per_second": 1984.9,
+      "peak_gpu_mb": 860.1,
+      "gpu_after": {
+        "temp_c": 64.09,
+        "power_w": 31.03,
+        "sm_clock_mhz": 1470.0
+      }
+    },
+    {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "dtype": "fp16",
+      "max_seq_length": 256,
+      "batch_size": 128,
+      "gpu_before": {
+        "temp_c": 64.22,
+        "power_w": 36.16,
+        "sm_clock_mhz": 1155.0
+      },
+      "status": "ok",
+      "seconds": 1.0,
+      "reviews_per_second": 1997.2,
+      "peak_gpu_mb": 996.4,
+      "gpu_after": {
+        "temp_c": 64.41,
+        "power_w": 33.28,
+        "sm_clock_mhz": 1252.0
+      }
+    }
+  ],
+  "final_gpu_state": {
+    "temp_c": 64.41,
+    "power_w": 33.28,
+    "sm_clock_mhz": 1252.0
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "created_utc": "2026-11-16T15:40:50+00:00",
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "texts_file": "texts.tsv",
+  "sample_size": 2000,
+  "seed": 42,
+  "initial_gpu_state": {
+    "temp_c": 54.62,
+    "power_w": 10.42,
+    "sm_clock_mhz": 990.0
+  },
+  "versions": {
+    "python": "3.13.11",
+    "torch": "2.15.0+cu134"
+  },
+  "token_length_percentiles": {
+    "p50": 29,
+    "p90": 97,
+    "p95": 133,
+    "p99": 253
+  },
+  "embedding_benchmark": [
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "dtype": "fp32",
+      "max_seq_length": 128,
+      "batch_size": 64,
+      "gpu_before": {
+        "temp_c": 56.97,
+        "power_w": 11.87,
+        "sm_clock_mhz": 990.0
+      },
+      "status": "ok",
+      "seconds": 1.17,
+      "reviews_per_second": 1710.4,
+      "peak_gpu_mb": 232.1,
+      "gpu_after": {
+        "temp_c": 59.66,
+        "power_w": 35.33,
+        "sm_clock_mhz": 1215.0
+      }
+    },
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "dtype": "fp16",
+      "max_seq_length": 128,
+      "batch_size": 64,
+      "gpu_before": {
+        "temp_c": 58.47,
+        "power_w": 16.9,
+        "sm_clock_mhz": 1740.0
+      },
+      "status": "ok",
+      "seconds": 0.45,
+      "reviews_per_second": 4457.0,
+      "peak_gpu_mb": 206.7,
+      "gpu_after": {
+        "temp_c": 60.41,
+        "power_w": 49.69,
+        "sm_clock_mhz": 1627.0
+      }
+    }
+  ],
+  "training_benchmark": [
+    {
+      "model": "distilbert-base-uncased",
+      "batch_size": 16,
+      "max_length": 128,
+      "precision": "fp16 (autocast)",
+      "status": "ok",
+      "median_step_ms": 120.1,
+      "peak_gpu_mb": 1435.6,
+      "estimated_minutes_per_epoch": 4.8,
+      "gpu_after": {
+        "temp_c": 56.59,
+        "power_w": 38.42,
+        "sm_clock_mhz": 1687.0
+      }
+    },
+    {
+      "model": "roberta-base",
+      "batch_size": 16,
+      "max_length": 128,
+      "precision": "fp16 (autocast)",
+      "status": "ok",
+      "median_step_ms": 235.3,
+      "peak_gpu_mb": 2456.4,
+      "estimated_minutes_per_epoch": 9.5,
+      "gpu_after": {
+        "temp_c": 58.72,
+        "power_w": 41.81,
+        "sm_clock_mhz": 1740.0
+      }
+    }
+  ],
+  "final_gpu_state": {
+    "temp_c": 58.56,
+    "power_w": 39.67,
+    "sm_clock_mhz": 1740.0
+  }
+}
