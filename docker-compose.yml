@@ -5,23 +5,38 @@ x-hadoop: &hadoop
   env_file: [./config/hadoop.env]
 
 services:
+  volume-init:
+    image: apache/hadoop:3.3.6
+    user: root
+    command: ["sh", "-c", "chown -R hadoop:users /vol/nn /vol/dn"]
+    volumes:
+      - nn-data:/vol/nn
+      - dn-data:/vol/dn
+    restart: "no"
+
   namenode:
     <<: *hadoop
     hostname: namenode
     command: ["hdfs", "namenode"]
     environment:
-      ENSURE_NAMENODE_DIR: "/tmp/hadoop-root/dfs/name"
+      ENSURE_NAMENODE_DIR: "/tmp/hadoop-hadoop/dfs/name"
     ports: ["9870:9870"]
     volumes:
-      - nn-data:/tmp/hadoop-root
+      - nn-data:/tmp/hadoop-hadoop
       - ./data:/datasets:ro
+    depends_on:
+      volume-init:
+        condition: service_completed_successfully
     mem_limit: 1g
 
   datanode:
     <<: *hadoop
     command: ["hdfs", "datanode"]
     volumes:
-      - dn-data:/tmp/hadoop-root
+      - dn-data:/tmp/hadoop-hadoop
+    depends_on:
+      volume-init:
+        condition: service_completed_successfully
     mem_limit: 1g
 
   resourcemanager:
