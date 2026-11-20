@@ -1,0 +1,32 @@
+{
+  "name": "dev2_minilm_en",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "device": "cuda",
+  "dtype_saved": "float16",
+  "normalized": true,
+  "n_reviews": 49965,
+  "dim": 384,
+  "batch_size": 64,
+  "max_seq_length": 256,
+  "fp16_inference": true,
+  "limit": 0,
+  "seed": 42,
+  "texts_file": "texts.tsv",
+  "texts_sha256": "9d15ab13d2272d9045d893b481d5be957fe03ed80e4aaa990ae80b53dd23ff77",
+  "outputs_sha256": {
+    "embeddings.npy": "79419fd23dd9525821ddfb3dbcd58ddb180248d535cbf373e59aa57819b7690e",
+    "index.tsv": "a4f0778309b5c833572434f195a98908051ee7d1b0184e321b1bba6a763e64e0"
+  },
+  "elapsed_seconds": 13.6,
+  "reviews_per_second": 3686.9,
+  "peak_gpu_memory_mb": 193.5,
+  "versions": {
+    "python": "3.13.11",
+    "numpy": "2.5.4",
+    "torch": "2.15.0+cu134",
+    "sentence_transformers": "6.3.0",
+    "transformers": "5.23.0",
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+  },
+  "created_utc": "2026-11-16T16:25:39+00:00"
+}
