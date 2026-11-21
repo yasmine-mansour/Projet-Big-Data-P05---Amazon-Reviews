@@ -1,0 +1,21 @@
+Themes dev2_minilm_multi_k20 (KMeans graine 0, ajuste sur train). Termes : c-TF-IDF. Aucun texte d'avis.
+theme  0 | avis   2890 | note moyenne 4.73 | non anglais probable 2% | price, great, good, shipping, value, fast, product, buy, purchase, works
+theme  1 | avis   3170 | note moyenne 2.14 | non anglais probable 1% | months, not, lasted, one, working, last, broke, stopped, didn, worked
+theme  2 | avis   2044 | note moyenne 4.07 | non anglais probable 5% | works, job, described, work, advertised, easy, not, worked, expected, fit
+theme  3 | avis   1923 | note moyenne 4.53 | non anglais probable 1% | fridge, refrigerator, freezer, great, fit, part, perfect, one, replacement, door
+theme  4 | avis   3298 | note moyenne 3.32 | non anglais probable 0% | not, fit, part, one, original, replacement, plastic, like, old, belt
+theme  5 | avis   2978 | note moyenne 4.64 | non anglais probable 1% | stove, counter, clean, easy, food, oven, great, kitchen, falling, crumbs
+theme  6 | avis   2158 | note moyenne 4.48 | non anglais probable 1% | love, great, easy, clean, look, fit, ones, bags, like, nice
+theme  7 | avis   1880 | note moyenne 3.19 | non anglais probable 0% | ice, maker, machine, not, water, cubes, making, working, freezer, months
+theme  8 | avis   3772 | note moyenne 4.67 | non anglais probable 1% | stars, five, four, great, works, fit, perfect, worked, good, perfectly
+theme  9 | avis   2004 | note moyenne 4.91 | non anglais probable 5% | great, good, love, works, perfect, awesome, excellent, excelente, muy, far
+theme 10 | avis   2562 | note moyenne 4.84 | non anglais probable 1% | ice, maker, makes, love, machine, great, use, fast, cubes, quickly
+theme 11 | avis   4341 | note moyenne 3.71 | non anglais probable 0% | filter, filters, water, taste, not, good, replacement, humidifier, price, refrigerator
+theme 12 | avis   1985 | note moyenne 4.94 | non anglais probable 3% | perfect, fit, perfectly, exactly, fits, works, worked, great, needed, replacement
+theme 13 | avis   1107 | note moyenne 3.48 | non anglais probable 0% | not, ice, water, one, get, use, machine, time, unit, like
+theme 14 | avis   2527 | note moyenne 4.87 | non anglais probable 3% | product, great, good, easy, works, love, quality, clean, excellent, well
+theme 15 | avis   3434 | note moyenne 4.46 | non anglais probable 1% | dryer, washer, dishwasher, part, washing, new, works, not, easy, great
+theme 16 | avis   1976 | note moyenne 3.78 | non anglais probable 1% | humidity, heating, humidifier, not, element, one, heat, works, temperature, fan
+theme 17 | avis   2827 | note moyenne 4.87 | non anglais probable 1% | install, easy, works, great, installation, perfect, good, fit, clean, use
+theme 18 | avis   1438 | note moyenne 4.44 | non anglais probable 0% | gap, stove, counter, covers, cover, silicone, clean, gaps, easy, fit
+theme 19 | avis   1651 | note moyenne 4.05 | non anglais probable 0% | coffee, cup, cups, keurig, brew, use, nespresso, pod, not, pods

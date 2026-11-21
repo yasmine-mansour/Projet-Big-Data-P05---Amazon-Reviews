@@ -1,0 +1,11 @@
+Themes dev2_minilm_multi_k10 (KMeans graine 0, ajuste sur train). Termes : c-TF-IDF. Aucun texte d'avis.
+theme  0 | avis   5756 | note moyenne 4.83 | non anglais probable 2% | product, great, good, price, works, quality, love, perfect, value, buy
+theme  1 | avis   4386 | note moyenne 4.22 | non anglais probable 1% | ice, maker, makes, machine, cubes, great, use, love, water, not
+theme  2 | avis   3810 | note moyenne 4.66 | non anglais probable 1% | stars, five, four, great, works, fit, perfect, good, worked, perfectly
+theme  3 | avis   4558 | note moyenne 4.55 | non anglais probable 1% | stove, counter, gap, clean, easy, food, great, oven, fit, kitchen
+theme  4 | avis   4833 | note moyenne 3.91 | non anglais probable 1% | not, fit, like, one, easy, gap, great, well, clean, good
+theme  5 | avis   6355 | note moyenne 2.53 | non anglais probable 1% | not, one, months, part, work, working, replacement, didn, time, get
+theme  6 | avis   5034 | note moyenne 4.86 | non anglais probable 4% | perfect, works, great, fit, good, worked, perfectly, exactly, love, fits
+theme  7 | avis   5667 | note moyenne 4.44 | non anglais probable 1% | dryer, washer, part, not, dishwasher, works, great, one, fit, new
+theme  8 | avis   3477 | note moyenne 4.87 | non anglais probable 1% | install, easy, great, works, installation, good, perfect, clean, fit, product
+theme  9 | avis   6089 | note moyenne 3.79 | non anglais probable 0% | filter, filters, water, coffee, not, taste, great, good, one, cup

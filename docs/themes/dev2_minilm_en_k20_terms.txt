@@ -1,0 +1,21 @@
+Themes dev2_minilm_en_k20 (KMeans graine 0, ajuste sur train). Termes : c-TF-IDF. Aucun texte d'avis.
+theme  0 | avis   1879 | note moyenne 4.52 | non anglais probable 0% | gap, stove, counter, covers, cover, clean, fit, easy, silicone, gaps
+theme  1 | avis   2797 | note moyenne 4.73 | non anglais probable 2% | product, great, good, price, quality, value, fast, love, buy, excellent
+theme  2 | avis    750 | note moyenne 3.91 | non anglais probable 0% | humidity, humidifier, controller, temperature, accurate, not, unit, control, sensor, device
+theme  3 | avis   3080 | note moyenne 4.33 | non anglais probable 0% | stove, clean, oven, counter, food, easy, not, cooktop, product, top
+theme  4 | avis   1592 | note moyenne 3.13 | non anglais probable 0% | ice, maker, working, water, not, months, machine, stopped, making, one
+theme  5 | avis   3156 | note moyenne 4.58 | non anglais probable 1% | ice, maker, makes, machine, cubes, use, love, freezer, fast, great
+theme  6 | avis   3763 | note moyenne 4.56 | non anglais probable 1% | stars, five, four, great, star, works, fit, perfect, worked, good
+theme  7 | avis   2669 | note moyenne 4.30 | non anglais probable 1% | part, replacement, original, oem, fit, one, parts, not, old, exact
+theme  8 | avis   3038 | note moyenne 4.34 | non anglais probable 0% | easy, clean, use, great, product, good, love, not, well, looks
+theme  9 | avis   5103 | note moyenne 3.76 | non anglais probable 0% | filter, filters, water, taste, not, good, price, great, replacement, tastes
+theme 10 | avis   2528 | note moyenne 4.58 | non anglais probable 2% | fit, perfect, fits, perfectly, great, easy, good, product, install, not
+theme 11 | avis   1972 | note moyenne 4.30 | non anglais probable 0% | dryer, heating, element, samsung, part, belt, parts, new, not, fit
+theme 12 | avis   2263 | note moyenne 4.28 | non anglais probable 0% | fridge, refrigerator, freezer, part, fit, door, not, one, replacement, great
+theme 13 | avis   2051 | note moyenne 4.07 | non anglais probable 0% | washer, dishwasher, washing, machine, wash, not, dishes, drain, clothes, water
+theme 14 | avis   2198 | note moyenne 4.29 | non anglais probable 29% | muy, que, excelente, good, producto, para, buena, fácil, perfect, bien
+theme 15 | avis   2085 | note moyenne 4.14 | non anglais probable 0% | bags, clean, look, love, work, great, ones, not, easy, handles
+theme 16 | avis   2513 | note moyenne 4.78 | non anglais probable 0% | install, easy, great, installation, product, works, good, installed, clean, price
+theme 17 | avis   1813 | note moyenne 3.88 | non anglais probable 0% | coffee, cup, cups, keurig, not, nespresso, carousel, brew, pod, pods
+theme 18 | avis   2377 | note moyenne 4.47 | non anglais probable 1% | works, great, worked, work, well, product, good, advertised, fine, not
+theme 19 | avis   2338 | note moyenne 2.22 | non anglais probable 1% | months, lasted, not, working, one, last, stopped, broke, year, month
