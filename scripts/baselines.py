@@ -98,7 +98,7 @@ def main():
     Xva, Xte = vec.transform(xva), vec.transform(xte)
 
     grid, best = [], None
-    for c, cw in itertools.product([0.1, 1.0, 10.0], [None, "balanced"]):
+    for c, cw in itertools.product([0.1, 1.0, 10.0, 30.0, 100.0], [None, "balanced"]):
         clf = LogisticRegression(C=c, class_weight=cw, max_iter=1000, random_state=a.seed)
         clf.fit(Xtr, ytr)
         m = metrics(yva, clf.predict(Xva))
@@ -107,6 +107,10 @@ def main():
         if best is None or m["macro_f1"] > best[0]:
             best = (m["macro_f1"], c, cw, clf, m)
     results["tfidf_logreg"] = {"grid": grid, "best": {"C": best[1], "class_weight": best[2]}, "val": best[4]}
+    c_values = sorted({g["C"] for g in grid})
+    results["tfidf_logreg"]["best_c_at_grid_edge"] = best[1] in (c_values[0], c_values[-1])
+    if results["tfidf_logreg"]["best_c_at_grid_edge"]:
+        print("ATTENTION : le meilleur C est au bord de la grille : elargis-la avant de conclure.")
 
     if a.final:
         if not xte:

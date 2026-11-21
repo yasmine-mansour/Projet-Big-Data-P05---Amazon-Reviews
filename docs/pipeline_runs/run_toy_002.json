@@ -1,0 +1,133 @@
+{
+  "tag": "run_toy_002",
+  "silver": "toy_r10000",
+  "started_utc": "2026-11-21T17:17:29+00:00",
+  "steps": [
+    {
+      "step": "MR1",
+      "command": [
+        "docker",
+        "compose",
+        "exec",
+        "-T",
+        "namenode",
+        "/opt/hadoop/bin/hadoop",
+        "jar",
+        "/tmp/p05-mr-1.0.0.jar",
+        "tn.isima.p05.mr1.Mr1Job",
+        "/p05/silver/toy_r10000/tokens",
+        "/p05/gold/mr1_product_tf/run_toy_002",
+        "run_toy_002"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-11-21T17:17:39+00:00",
+      "finished_utc": "2026-11-21T17:18:19+00:00",
+      "seconds": 40.1,
+      "status": "VALID",
+      "output": "/p05/gold/mr1_product_tf/run_toy_002",
+      "counters": {
+        "lines_read": 7,
+        "malformed_lines": 0,
+        "empty_token_lines": 0,
+        "map_tokens_emitted": 39,
+        "reduce_tf_written": 39,
+        "reduce_tf_filtered": 0,
+        "reduce_keys_written": 30,
+        "reduce_keys_filtered": 0,
+        "invalid_sums": 0
+      }
+    },
+    {
+      "step": "MR3",
+      "command": [
+        "docker",
+        "compose",
+        "exec",
+        "-T",
+        "namenode",
+        "/opt/hadoop/bin/hadoop",
+        "jar",
+        "/tmp/p05-mr-1.0.0.jar",
+        "tn.isima.p05.mr3.Mr3Job",
+        "-D",
+        "p05.mr3.source_silver_run=toy_r10000",
+        "/p05/silver/toy_r10000/ratings",
+        "/p05/gold/mr3_product_month/run_toy_002",
+        "run_toy_002"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-11-21T17:17:39+00:00",
+      "finished_utc": "2026-11-21T17:18:00+00:00",
+      "seconds": 20.5,
+      "status": "VALID",
+      "output": "/p05/gold/mr3_product_month/run_toy_002",
+      "counters": {
+        "lines_read": 7,
+        "malformed_lines": 0,
+        "bad_month_lines": 0,
+        "rating_out_of_range_lines": 0,
+        "map_reviews_accepted": 7,
+        "reduce_reviews_written": 7,
+        "reduce_keys_written": 5,
+        "class_sum_mismatch": 0,
+        "mean_out_of_range": 0
+      }
+    },
+    {
+      "step": "MR2",
+      "command": [
+        "docker",
+        "compose",
+        "exec",
+        "-T",
+        "namenode",
+        "/opt/hadoop/bin/hadoop",
+        "jar",
+        "/tmp/p05-mr-1.0.0.jar",
+        "tn.isima.p05.mr2.Mr2Job",
+        "-D",
+        "p05.mr2.n_products=3",
+        "-D",
+        "p05.mr2.source_run=run_toy_002",
+        "/p05/gold/mr1_product_tf/run_toy_002",
+        "/p05/gold/mr2_product_tfidf/run_toy_002",
+        "run_toy_002"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-11-21T17:18:22+00:00",
+      "finished_utc": "2026-11-21T17:18:38+00:00",
+      "seconds": 16.1,
+      "status": "VALID",
+      "output": "/p05/gold/mr2_product_tfidf/run_toy_002",
+      "counters": {
+        "lines_read": 30,
+        "malformed_lines": 0,
+        "map_pairs_emitted": 30,
+        "terms_seen": 29,
+        "df_out_of_range": 0,
+        "duplicate_pairs": 0,
+        "bad_values": 0,
+        "rows_written": 30
+      }
+    }
+  ],
+  "mode": "soumission simultanee MR1 + MR3",
+  "N_products": 3,
+  "silver_manifest_sha256": "a809bc4e432525e50209550fb1e2ee8525153e38aa24bee289c50c66df481119",
+  "jar_sha256": "8599d94e1a50eae8f6ab1b9ad84b34cde357ff0f2d381509e06158f2d4e1af7f",
+  "observed_concurrency": {
+    "yarn_samples": 14,
+    "samples_with_job_states": 12,
+    "mr1_and_mr3_running_at_the_same_time": false,
+    "one_job_waited_in_ACCEPTED_while_other_ran": true,
+    "note": "releve toutes les 2.0 s ; si les jobs sont tres courts, peu d'echantillons"
+  },
+  "final_status": "VALID",
+  "total_seconds": 60.2,
+  "finished_utc": "2026-11-21T17:18:39+00:00",
+  "hdfs_outputs": {
+    "mr1": "/p05/gold/mr1_product_tf/run_toy_002",
+    "mr3": "/p05/gold/mr3_product_month/run_toy_002",
+    "mr2": "/p05/gold/mr2_product_tfidf/run_toy_002"
+  }
+}

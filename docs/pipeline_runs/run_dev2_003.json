@@ -1,0 +1,126 @@
+{
+  "tag": "run_dev2_003",
+  "silver": "dev2_r00200",
+  "started_utc": "2026-11-21T17:56:47+00:00",
+  "steps": [
+    {
+      "step": "MR1",
+      "command": [
+        "docker",
+        "compose",
+        "exec",
+        "-T",
+        "namenode",
+        "/opt/hadoop/bin/hadoop",
+        "jar",
+        "/tmp/p05-mr-1.0.0.jar",
+        "tn.isima.p05.mr1.Mr1Job",
+        "/p05/silver/dev2_r00200/tokens",
+        "/p05/gold/mr1_product_tf/run_dev2_003",
+        "run_dev2_003"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-11-21T17:56:57+00:00",
+      "finished_utc": "2026-11-21T17:57:14+00:00",
+      "seconds": 16.6,
+      "status": "VALID",
+      "output": "/p05/gold/mr1_product_tf/run_dev2_003",
+      "counters": {
+        "lines_read": 49965,
+        "malformed_lines": 0,
+        "empty_token_lines": 0,
+        "map_tokens_emitted": 908496,
+        "reduce_tf_written": 908496,
+        "reduce_tf_filtered": 0,
+        "reduce_keys_written": 248108,
+        "reduce_keys_filtered": 0,
+        "invalid_sums": 0
+      }
+    },
+    {
+      "step": "MR3",
+      "command": [
+        "docker",
+        "compose",
+        "exec",
+        "-T",
+        "namenode",
+        "/opt/hadoop/bin/hadoop",
+        "jar",
+        "/tmp/p05-mr-1.0.0.jar",
+        "tn.isima.p05.mr3.Mr3Job",
+        "-D",
+        "p05.mr3.source_silver_run=dev2_r00200",
+        "/p05/silver/dev2_r00200/ratings",
+        "/p05/gold/mr3_product_month/run_dev2_003",
+        "run_dev2_003"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-11-21T17:57:15+00:00",
+      "finished_utc": "2026-11-21T17:57:32+00:00",
+      "seconds": 17.3,
+      "status": "VALID",
+      "output": "/p05/gold/mr3_product_month/run_dev2_003",
+      "counters": {
+        "lines_read": 49965,
+        "malformed_lines": 0,
+        "bad_month_lines": 0,
+        "rating_out_of_range_lines": 0,
+        "map_reviews_accepted": 49965,
+        "reduce_reviews_written": 49965,
+        "reduce_keys_written": 14237,
+        "class_sum_mismatch": 0,
+        "mean_out_of_range": 0
+      }
+    },
+    {
+      "step": "MR2",
+      "command": [
+        "docker",
+        "compose",
+        "exec",
+        "-T",
+        "namenode",
+        "/opt/hadoop/bin/hadoop",
+        "jar",
+        "/tmp/p05-mr-1.0.0.jar",
+        "tn.isima.p05.mr2.Mr2Job",
+        "-D",
+        "p05.mr2.n_products=1866",
+        "-D",
+        "p05.mr2.source_run=run_dev2_003",
+        "/p05/gold/mr1_product_tf/run_dev2_003",
+        "/p05/gold/mr2_product_tfidf/run_dev2_003",
+        "run_dev2_003"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-11-21T17:57:34+00:00",
+      "finished_utc": "2026-11-21T17:57:51+00:00",
+      "seconds": 17.7,
+      "status": "VALID",
+      "output": "/p05/gold/mr2_product_tfidf/run_dev2_003",
+      "counters": {
+        "lines_read": 248108,
+        "malformed_lines": 0,
+        "map_pairs_emitted": 248108,
+        "terms_seen": 20810,
+        "df_out_of_range": 0,
+        "duplicate_pairs": 0,
+        "bad_values": 0,
+        "rows_written": 248108
+      }
+    }
+  ],
+  "mode": "sequentiel",
+  "N_products": 1866,
+  "silver_manifest_sha256": "072ad92bfbd40712b9af9b577c81dc31f1c17da105a2fd40f9cb286679d2a552",
+  "jar_sha256": "8599d94e1a50eae8f6ab1b9ad84b34cde357ff0f2d381509e06158f2d4e1af7f",
+  "final_status": "VALID",
+  "total_seconds": 55.7,
+  "finished_utc": "2026-11-21T17:57:53+00:00",
+  "hdfs_outputs": {
+    "mr1": "/p05/gold/mr1_product_tf/run_dev2_003",
+    "mr3": "/p05/gold/mr3_product_month/run_dev2_003",
+    "mr2": "/p05/gold/mr2_product_tfidf/run_dev2_003"
+  }
+}
