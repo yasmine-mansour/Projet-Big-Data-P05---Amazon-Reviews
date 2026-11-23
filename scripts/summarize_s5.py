@@ -112,8 +112,8 @@ def repro_section(pair, emb_root, out):
 
 
 def baselines_section(exp_dir, out, last=3):
-    files = [f for f in sorted(glob.glob(os.path.join(exp_dir, "*.json")))
-             if "gpu_benchmark" not in f and "language_share" not in f][-last:]
+    files = [f for f in sorted(glob.glob(os.path.join(exp_dir, "*base*.json")))
+         if "gpu_benchmark" not in f and "language_share" not in f][-last:]
     out.append("\n== 5. MODELES DE BASE (derniers journaux) ==")
     if not files:
         out.append("aucun journal de modele de base dans " + exp_dir)

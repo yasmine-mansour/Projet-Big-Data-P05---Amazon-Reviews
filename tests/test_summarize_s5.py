@@ -107,6 +107,14 @@ class SummarizeTest(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("aucun journal", r.stdout)
 
+    def test_theme_grid_journals_do_not_break_the_baselines_section(self):
+        with open(os.path.join(self.exp, "20261115T000300Z_themes_grid.json"), "w", encoding="utf-8") as f:
+            json.dump({"results": [{"model": "m", "k": 10}]}, f)      # ici "results" est une LISTE
+        r = self.run_summary()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("MODELES DE BASE", r.stdout)
+
+
     def test_does_not_modify_existing_files(self):
         before = {os.path.join(dp, f): os.path.getmtime(os.path.join(dp, f))
                   for dp, _d, fs in os.walk(self.tmp) for f in fs}
