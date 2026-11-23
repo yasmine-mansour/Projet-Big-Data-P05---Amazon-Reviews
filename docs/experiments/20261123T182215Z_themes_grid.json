@@ -1,0 +1,54 @@
+{
+  "created_utc": "20261123T182215Z",
+  "texts_file": "sentences.tsv",
+  "train_reviews": 137589,
+  "val_reviews": 27922,
+  "vocabulary_size": 5881,
+  "k_grid": [
+    30
+  ],
+  "seeds": 3,
+  "lang_threshold": 0.08,
+  "results": [
+    {
+      "model": "dev2_sent_en",
+      "k": 30,
+      "seeds": 3,
+      "stability_ari_train_mean": 0.6368,
+      "stability_ari_val_mean": 0.8433,
+      "coherence_npmi_mean": 0.0696,
+      "coherence_npmi_min_cluster": -0.2133,
+      "coherence_npmi_val_mean": -0.1961,
+      "coherence_npmi_within_cluster_mean_diagnostic": null,
+      "largest_cluster_share": 0.0821,
+      "tiny_clusters_under_0.5pct": 0,
+      "normalized_entropy": 0.9768,
+      "silhouette_sample": 0.0608,
+      "product_nmi_train": 0.1898,
+      "language_dominated_clusters": [],
+      "share_of_non_english_in_those_clusters": 0.0,
+      "rating_variance_explained_val": 0.1421,
+      "seconds": 73.7
+    },
+    {
+      "model": "dev2_sent_en_c",
+      "k": 30,
+      "seeds": 3,
+      "stability_ari_train_mean": 0.7081,
+      "stability_ari_val_mean": 0.8134,
+      "coherence_npmi_mean": 0.0448,
+      "coherence_npmi_min_cluster": -0.2085,
+      "coherence_npmi_val_mean": -0.1839,
+      "coherence_npmi_within_cluster_mean_diagnostic": null,
+      "largest_cluster_share": 0.0925,
+      "tiny_clusters_under_0.5pct": 0,
+      "normalized_entropy": 0.965,
+      "silhouette_sample": 0.0456,
+      "product_nmi_train": 0.1476,
+      "language_dominated_clusters": [],
+      "share_of_non_english_in_those_clusters": 0.0,
+      "rating_variance_explained_val": 0.1489,
+      "seconds": 71.4
+    }
+  ]
+}
