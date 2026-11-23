@@ -25,6 +25,7 @@ import re
 import shutil
 import sys
 import time
+import random
 
 import numpy as np
 
@@ -40,7 +41,7 @@ def sha256_file(path):
     return h.hexdigest()
 
 
-def read_texts(path):
+def read_texts(path, body_only=False):
     """Retourne (lignes d'index, textes) dans l'ordre du fichier."""
     index, texts = [], []
     with open(path, encoding="utf-8", newline="") as f:
@@ -48,7 +49,7 @@ def read_texts(path):
             if len(row) != 8:
                 raise SystemExit(f"Ligne mal formee dans {path} : {len(row)} colonnes")
             index.append(row[:6])  # review_key, parent_asin, split, month, rating, label3
-            texts.append((row[6] + ". " + row[7]).strip())
+            texts.append(row[7].strip() if body_only else (row[6] + ". " + row[7]).strip())
     return index, texts
 
 
@@ -89,8 +90,9 @@ def main():
     ap.add_argument("--batch-size", type=int, default=64)
     ap.add_argument("--max-seq-length", type=int, default=256)
     ap.add_argument("--no-fp16", action="store_true")
-    ap.add_argument("--limit", type=int, default=0, help="essai : tirage aleatoire de N avis (0 = tous)")
+    ap.add_argument("--body-only", action="store_true", help="texte = colonne 8 seulement (fichier de phrases)")
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--limit", type=int, default=None,help="nombre maximal de textes à encoder")
     ap.add_argument("--out-root", default=os.path.join(ROOT, "data", "embeddings"))
     a = ap.parse_args()
     if not os.path.isfile(a.texts):
@@ -99,7 +101,7 @@ def main():
     if os.path.exists(out_dir):
         ap.error(f"Le dossier existe deja (pas d'ecrasement silencieux) : {out_dir}")
 
-    index, texts = read_texts(a.texts)
+    index, texts = read_texts(a.texts, a.body_only)
     if a.limit and a.limit < len(texts):
         pick = sorted(random.Random(a.seed).sample(range(len(texts)), a.limit))
         index, texts = [index[i] for i in pick], [texts[i] for i in pick]
@@ -142,7 +144,7 @@ def main():
     manifest = {
         "name": a.name, "model": a.model, "device": device, "dtype_saved": "float16", "normalized": True,
         "n_reviews": int(emb.shape[0]), "dim": int(emb.shape[1]),
-        "batch_size": a.batch_size, "max_seq_length": a.max_seq_length,
+        "batch_size": a.batch_size, "max_seq_length": a.max_seq_length, "body_only": a.body_only,
         "fp16_inference": (not a.no_fp16) and device == "cuda", "limit": a.limit, "seed": a.seed,
         "texts_file": os.path.basename(a.texts), "texts_sha256": sha256_file(a.texts),
         "outputs_sha256": {n: sha256_file(os.path.join(tmp, n)) for n in ("embeddings.npy", "index.tsv")},

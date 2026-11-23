@@ -32,7 +32,7 @@ import time
 import numpy as np
 from sklearn.cluster import KMeans
 from sklearn.feature_extraction.text import CountVectorizer
-from sklearn.metrics import adjusted_rand_score, silhouette_score
+from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score, silhouette_score
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOP_TERMS = 10
@@ -168,6 +168,7 @@ def main():
     keys, index = canon
     split = np.array([r[2] for r in index])
     rating = np.array([float(r[4]) for r in index])
+    product = np.array([r[1] for r in index])
     doc_text = [texts[k][0] for k in keys]
     train_idx = np.where(split == "train")[0]
     val_idx = np.where(split == "val")[0]
@@ -216,6 +217,7 @@ def main():
                 npmi_within = round(float(np.mean(vals)), 4) if vals else None
             idx = np.random.default_rng(0).choice(len(E_train), min(a.silhouette_sample, len(E_train)), replace=False)
             sil = float(silhouette_score(E_train[idx], lab_tr[idx])) if len(set(lab_tr[idx])) > 1 else None
+            nmi_prod = float(normalized_mutual_info_score(product[train_idx], lab_tr))            
             fl, det = flags[train_idx], determinable[train_idx]
             lang_clusters = []
             for c in range(k):
@@ -235,6 +237,7 @@ def main():
                 "tiny_clusters_under_0.5pct": int((sizes < 0.005 * sizes.sum()).sum()),
                 "normalized_entropy": round(normalized_entropy(sizes), 4),
                 "silhouette_sample": None if sil is None else round(sil, 4),
+                "product_nmi_train": round(nmi_prod, 4),
                 "language_dominated_clusters": lang_clusters,
                 "share_of_non_english_in_those_clusters": round(captured, 4),
                 "rating_variance_explained_val": round(eta_squared(rating[val_idx], lab_va), 4),
@@ -246,6 +249,7 @@ def main():
                   f"val {rec['coherence_npmi_val_mean']:+.3f} "
                   f"plus grand {rec['largest_cluster_share']:.1%} petits {rec['tiny_clusters_under_0.5pct']} "
                   f"entropie {rec['normalized_entropy']:.2f} silh {rec['silhouette_sample']} "
+                  f"NMI-produit {rec['product_nmi_train']:.3f} "
                   f"themes-langue {rec['language_dominated_clusters']} notes(eta2) {rec['rating_variance_explained_val']:.3f} "
                   f"[{rec['seconds']} s]")
             if (name, str(k)) in dump:

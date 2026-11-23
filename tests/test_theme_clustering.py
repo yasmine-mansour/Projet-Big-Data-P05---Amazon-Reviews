@@ -91,6 +91,8 @@ class ThemeClusteringTest(unittest.TestCase):
         self.assertEqual(len(res[5]["language_dominated_clusters"]), 1)
         self.assertGreater(res[5]["share_of_non_english_in_those_clusters"], 0.9)
         self.assertGreater(res[5]["rating_variance_explained_val"], 0.8)
+        self.assertGreaterEqual(res[5]["product_nmi_train"], 0.0)
+        self.assertLess(res[5]["product_nmi_train"], 0.2)   # les produits du corpus synthetique n'ont aucun lien avec les themes
 
     def test_dump_writes_terms_and_assignments_without_review_text(self):
         r = self.run_script("--k-grid", "5", "--dump", "m_a:5")
