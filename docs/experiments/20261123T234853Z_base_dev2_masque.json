@@ -1,0 +1,206 @@
+{
+  "name": "base_dev2_masque",
+  "created_utc": "20261123T234853Z",
+  "task": "polarite de notation (low/neutral/high), etiquettes proxy",
+  "texts_file": "texts.tsv",
+  "texts_sha256": "304051973f2acd49b320edbc31f745d486c345018568cec40e014ed3484647ef",
+  "seed": 42,
+  "final_test_evaluated": false,
+  "split_sizes": {
+    "train": 38577,
+    "val": 8660,
+    "test": 2728
+  },
+  "class_distribution": {
+    "train": {
+      "high": 30803,
+      "neutral": 1839,
+      "low": 5935
+    },
+    "val": {
+      "high": 6588,
+      "neutral": 447,
+      "low": 1625
+    },
+    "test": {
+      "high": 1967,
+      "low": 582,
+      "neutral": 179
+    }
+  },
+  "vectorizer": {
+    "type": "TfidfVectorizer",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "max_features": 200000,
+    "sublinear_tf": true
+  },
+  "versions": {
+    "python": "3.13.11",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4"
+  },
+  "results": {
+    "majority": {
+      "class": "high",
+      "val": {
+        "macro_f1": 0.288,
+        "accuracy": 0.7607,
+        "per_class": {
+          "low": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1625
+          },
+          "neutral": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 447
+          },
+          "high": {
+            "precision": 0.7607,
+            "recall": 1.0,
+            "f1-score": 0.8641,
+            "support": 6588
+          }
+        },
+        "confusion_matrix_rows_true_cols_pred": {
+          "labels": [
+            "low",
+            "neutral",
+            "high"
+          ],
+          "matrix": [
+            [
+              0,
+              0,
+              1625
+            ],
+            [
+              0,
+              0,
+              447
+            ],
+            [
+              0,
+              0,
+              6588
+            ]
+          ]
+        }
+      }
+    },
+    "tfidf_logreg": {
+      "grid": [
+        {
+          "C": 0.1,
+          "class_weight": null,
+          "val_macro_f1": 0.5185
+        },
+        {
+          "C": 0.1,
+          "class_weight": "balanced",
+          "val_macro_f1": 0.6432
+        },
+        {
+          "C": 1.0,
+          "class_weight": null,
+          "val_macro_f1": 0.6084
+        },
+        {
+          "C": 1.0,
+          "class_weight": "balanced",
+          "val_macro_f1": 0.6618
+        },
+        {
+          "C": 10.0,
+          "class_weight": null,
+          "val_macro_f1": 0.6273
+        },
+        {
+          "C": 10.0,
+          "class_weight": "balanced",
+          "val_macro_f1": 0.6661
+        },
+        {
+          "C": 30.0,
+          "class_weight": null,
+          "val_macro_f1": 0.635
+        },
+        {
+          "C": 30.0,
+          "class_weight": "balanced",
+          "val_macro_f1": 0.6565
+        },
+        {
+          "C": 100.0,
+          "class_weight": null,
+          "val_macro_f1": 0.63
+        },
+        {
+          "C": 100.0,
+          "class_weight": "balanced",
+          "val_macro_f1": 0.6423
+        }
+      ],
+      "best": {
+        "C": 10.0,
+        "class_weight": "balanced"
+      },
+      "val": {
+        "macro_f1": 0.6661,
+        "accuracy": 0.8823,
+        "per_class": {
+          "low": {
+            "precision": 0.7532,
+            "recall": 0.8806,
+            "f1-score": 0.8119,
+            "support": 1625
+          },
+          "neutral": {
+            "precision": 0.2575,
+            "recall": 0.2304,
+            "f1-score": 0.2432,
+            "support": 447
+          },
+          "high": {
+            "precision": 0.9602,
+            "recall": 0.927,
+            "f1-score": 0.9433,
+            "support": 6588
+          }
+        },
+        "confusion_matrix_rows_true_cols_pred": {
+          "labels": [
+            "low",
+            "neutral",
+            "high"
+          ],
+          "matrix": [
+            [
+              1431,
+              88,
+              106
+            ],
+            [
+              197,
+              103,
+              147
+            ],
+            [
+              272,
+              209,
+              6107
+            ]
+          ]
+        }
+      },
+      "best_c_at_grid_edge": false
+    }
+  }
+}

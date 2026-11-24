@@ -1,0 +1,141 @@
+{
+  "tag": "run_mid_001",
+  "silver": "mid_r01000",
+  "started_utc": "2026-11-23T23:56:50+00:00",
+  "steps": [
+    {
+      "step": "chargement silver tokens",
+      "status": "charge"
+    },
+    {
+      "step": "chargement silver ratings",
+      "status": "charge"
+    },
+    {
+      "step": "MR1",
+      "command": [
+        "docker",
+        "compose",
+        "exec",
+        "-T",
+        "namenode",
+        "/opt/hadoop/bin/hadoop",
+        "jar",
+        "/tmp/p05-mr-1.0.0.jar",
+        "tn.isima.p05.mr1.Mr1Job",
+        "/p05/silver/mid_r01000/tokens",
+        "/p05/gold/mr1_product_tf/run_mid_001",
+        "run_mid_001"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-11-23T23:57:07+00:00",
+      "finished_utc": "2026-11-23T23:57:34+00:00",
+      "seconds": 26.4,
+      "status": "VALID",
+      "output": "/p05/gold/mr1_product_tf/run_mid_001",
+      "counters": {
+        "lines_read": 215877,
+        "malformed_lines": 0,
+        "empty_token_lines": 0,
+        "map_tokens_emitted": 4108015,
+        "reduce_tf_written": 4108015,
+        "reduce_tf_filtered": 0,
+        "reduce_keys_written": 1258958,
+        "reduce_keys_filtered": 0,
+        "invalid_sums": 0
+      }
+    },
+    {
+      "step": "MR3",
+      "command": [
+        "docker",
+        "compose",
+        "exec",
+        "-T",
+        "namenode",
+        "/opt/hadoop/bin/hadoop",
+        "jar",
+        "/tmp/p05-mr-1.0.0.jar",
+        "tn.isima.p05.mr3.Mr3Job",
+        "-D",
+        "p05.mr3.source_silver_run=mid_r01000",
+        "/p05/silver/mid_r01000/ratings",
+        "/p05/gold/mr3_product_month/run_mid_001",
+        "run_mid_001"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-11-23T23:57:07+00:00",
+      "finished_utc": "2026-11-23T23:57:53+00:00",
+      "seconds": 45.9,
+      "status": "VALID",
+      "output": "/p05/gold/mr3_product_month/run_mid_001",
+      "counters": {
+        "lines_read": 215877,
+        "malformed_lines": 0,
+        "bad_month_lines": 0,
+        "rating_out_of_range_lines": 0,
+        "map_reviews_accepted": 215877,
+        "reduce_reviews_written": 215877,
+        "reduce_keys_written": 72950,
+        "class_sum_mismatch": 0,
+        "mean_out_of_range": 0
+      }
+    },
+    {
+      "step": "MR2",
+      "command": [
+        "docker",
+        "compose",
+        "exec",
+        "-T",
+        "namenode",
+        "/opt/hadoop/bin/hadoop",
+        "jar",
+        "/tmp/p05-mr-1.0.0.jar",
+        "tn.isima.p05.mr2.Mr2Job",
+        "-D",
+        "p05.mr2.n_products=9538",
+        "-D",
+        "p05.mr2.source_run=run_mid_001",
+        "/p05/gold/mr1_product_tf/run_mid_001",
+        "/p05/gold/mr2_product_tfidf/run_mid_001",
+        "run_mid_001"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-11-23T23:57:56+00:00",
+      "finished_utc": "2026-11-23T23:58:15+00:00",
+      "seconds": 19.2,
+      "status": "VALID",
+      "output": "/p05/gold/mr2_product_tfidf/run_mid_001",
+      "counters": {
+        "lines_read": 1258958,
+        "malformed_lines": 0,
+        "map_pairs_emitted": 1258958,
+        "terms_seen": 45533,
+        "df_out_of_range": 0,
+        "duplicate_pairs": 0,
+        "bad_values": 0,
+        "rows_written": 1258958
+      }
+    }
+  ],
+  "mode": "soumission simultanee MR1 + MR3",
+  "N_products": 9538,
+  "silver_manifest_sha256": "2970081718f73752e07f172927bd72d8eaf2da9da867c97a3576c66beeaaf06f",
+  "jar_sha256": "8599d94e1a50eae8f6ab1b9ad84b34cde357ff0f2d381509e06158f2d4e1af7f",
+  "observed_concurrency": {
+    "yarn_samples": 16,
+    "samples_with_job_states": 14,
+    "mr1_and_mr3_running_at_the_same_time": false,
+    "one_job_waited_in_ACCEPTED_while_other_ran": true,
+    "note": "releve toutes les 2.0 s ; si les jobs sont tres courts, peu d'echantillons"
+  },
+  "final_status": "VALID",
+  "total_seconds": 69.2,
+  "finished_utc": "2026-11-23T23:58:17+00:00",
+  "hdfs_outputs": {
+    "mr1": "/p05/gold/mr1_product_tf/run_mid_001",
+    "mr3": "/p05/gold/mr3_product_month/run_mid_001",
+    "mr2": "/p05/gold/mr2_product_tfidf/run_mid_001"
+  }
+}
