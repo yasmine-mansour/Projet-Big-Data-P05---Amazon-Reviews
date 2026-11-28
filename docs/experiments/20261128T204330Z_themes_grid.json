@@ -1,0 +1,34 @@
+{
+  "created_utc": "20261128T204330Z",
+  "texts_file": "sentences.tsv",
+  "train_reviews": 137589,
+  "val_reviews": 27922,
+  "vocabulary_size": 5881,
+  "k_grid": [
+    20
+  ],
+  "seeds": 3,
+  "lang_threshold": 0.08,
+  "results": [
+    {
+      "model": "dev2_sent_en_c",
+      "k": 20,
+      "seeds": 3,
+      "stability_ari_train_mean": 0.7217,
+      "stability_ari_val_mean": 0.7771,
+      "coherence_npmi_mean": 0.051,
+      "coherence_npmi_min_cluster": -0.1842,
+      "coherence_npmi_val_mean": -0.1518,
+      "coherence_npmi_within_cluster_mean_diagnostic": null,
+      "largest_cluster_share": 0.111,
+      "tiny_clusters_under_0.5pct": 0,
+      "normalized_entropy": 0.9648,
+      "silhouette_sample": 0.0486,
+      "product_nmi_train": 0.1208,
+      "language_dominated_clusters": [],
+      "share_of_non_english_in_those_clusters": 0.0,
+      "rating_variance_explained_val": 0.1288,
+      "seconds": 43.3
+    }
+  ]
+}

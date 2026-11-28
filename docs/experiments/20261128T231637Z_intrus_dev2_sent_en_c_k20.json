@@ -1,0 +1,135 @@
+{
+  "name": "dev2_sent_en_c_k20",
+  "created_utc": "20261128T231637Z",
+  "chance_level": 0.1667,
+  "sessions": [
+    {
+      "answered": 60,
+      "items_total": 60,
+      "correct": 28,
+      "accuracy": 0.4667,
+      "ci95_wilson": [
+        0.3463,
+        0.5911
+      ],
+      "unknown": 0,
+      "median_seconds": 12.3,
+      "by_difficulty": {
+        "aleatoire": {
+          "n": 40,
+          "correct": 19,
+          "accuracy": 0.475
+        },
+        "proche": {
+          "n": 20,
+          "correct": 9,
+          "accuracy": 0.45
+        }
+      },
+      "by_theme": {
+        "0": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "1": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "2": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "3": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333
+        },
+        "4": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "5": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "6": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "7": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "8": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "9": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "10": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "11": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "12": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333
+        },
+        "13": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333
+        },
+        "14": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333
+        },
+        "15": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333
+        },
+        "16": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "17": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "18": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333
+        },
+        "19": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "session": 1
+    }
+  ],
+  "agreement": null
+}

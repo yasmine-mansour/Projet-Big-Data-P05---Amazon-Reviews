@@ -1,0 +1,21 @@
+Themes dev2_sent_en_c_k20 (KMeans graine 0, ajuste sur train). Termes : c-TF-IDF. Aucun texte d'avis.
+theme  0 | avis   4194 | note moyenne 4.01 | non anglais probable 0% | washer, dishwasher, washing, wash, machine, whirlpool, laundry, new, dishes, part
+theme  1 | avis  10865 | note moyenne 3.85 | non anglais probable 0% | buy, price, money, value, worth, great, good, waste, purchase, bought
+theme  2 | avis  19166 | note moyenne 3.84 | non anglais probable 5% | exactly, needed, not, job, expected, described, like, muy, one, good
+theme  3 | avis  11226 | note moyenne 3.00 | non anglais probable 0% | problem, not, return, working, work, issue, one, fix, back, unit
+theme  4 | avis  13158 | note moyenne 3.84 | non anglais probable 0% | gap, not, cut, place, size, fit, covers, small, like, one
+theme  5 | avis   3688 | note moyenne 4.88 | non anglais probable 0% | product, great, good, excellent, awesome, purchase, price, item, love, nice
+theme  6 | avis   3475 | note moyenne 4.24 | non anglais probable 0% | dryer, samsung, dry, heating, washer, new, clothes, element, belt, fixed
+theme  7 | avis  10074 | note moyenne 4.16 | non anglais probable 0% | ice, maker, makes, freezer, machine, making, cubes, make, icemaker, fast
+theme  8 | avis   7253 | note moyenne 4.75 | non anglais probable 0% | install, easy, installation, use, simple, super, installed, clean, great, works
+theme  9 | avis   7152 | note moyenne 4.48 | non anglais probable 0% | works, worked, great, work, well, perfectly, fine, advertised, charm, expected
+theme 10 | avis   5676 | note moyenne 4.08 | non anglais probable 0% | arrived, shipping, delivery, fast, ordered, received, order, shipped, quickly, delivered
+theme 11 | avis  12499 | note moyenne 4.09 | non anglais probable 0% | product, recommend, quality, good, great, well, works, use, not, better
+theme 12 | avis  11868 | note moyenne 4.26 | non anglais probable 0% | stove, counter, oven, gap, fridge, kitchen, top, refrigerator, food, countertop
+theme 13 | avis   5797 | note moyenne 4.51 | non anglais probable 0% | fit, perfect, fits, perfectly, great, well, size, good, works, right
+theme 14 | avis   8818 | note moyenne 3.67 | non anglais probable 0% | filter, filters, water, coffee, replacement, original, refrigerator, humidifier, paper, brita
+theme 15 | avis   7116 | note moyenne 4.06 | non anglais probable 0% | replacement, part, replace, oem, parts, original, one, exact, old, replaced
+theme 16 | avis   4025 | note moyenne 4.37 | non anglais probable 0% | clean, easy, cleaning, wipe, cleans, easily, wash, use, keep, cleaned
+theme 17 | avis   6562 | note moyenne 2.91 | non anglais probable 0% | months, last, lasted, year, years, month, working, weeks, long, stopped
+theme 18 | avis   8436 | note moyenne 4.81 | non anglais probable 1% | love, happy, thank, good, great, highly, far, nice, quality, pleased
+theme 19 | avis  14518 | note moyenne 3.61 | non anglais probable 0% | water, coffee, humidity, not, taste, humidifier, use, drain, like, fill

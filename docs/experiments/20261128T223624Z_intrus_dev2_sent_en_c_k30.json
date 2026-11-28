@@ -1,0 +1,185 @@
+{
+  "name": "dev2_sent_en_c_k30",
+  "created_utc": "20261128T223624Z",
+  "chance_level": 0.1667,
+  "sessions": [
+    {
+      "answered": 90,
+      "items_total": 90,
+      "correct": 64,
+      "accuracy": 0.7111,
+      "ci95_wilson": [
+        0.6104,
+        0.7946
+      ],
+      "unknown": 0,
+      "median_seconds": 24.1,
+      "by_difficulty": {
+        "aleatoire": {
+          "n": 60,
+          "correct": 48,
+          "accuracy": 0.8
+        },
+        "proche": {
+          "n": 30,
+          "correct": 16,
+          "accuracy": 0.5333
+        }
+      },
+      "by_theme": {
+        "0": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "1": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "2": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "3": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "4": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "5": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "6": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "7": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "8": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "9": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333
+        },
+        "10": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "11": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333
+        },
+        "12": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333
+        },
+        "13": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "14": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "15": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "16": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333
+        },
+        "17": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "18": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "19": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333
+        },
+        "20": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "21": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "22": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "23": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333
+        },
+        "24": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "25": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "26": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "27": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "28": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "29": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "session": 1
+    }
+  ],
+  "agreement": null
+}
