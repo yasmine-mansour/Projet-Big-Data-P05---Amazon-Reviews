@@ -1,0 +1,86 @@
+{
+  "tag": "g3_roberta_vs_distil",
+  "products": 963,
+  "reviews": 24918,
+  "reps": 2000,
+  "seed": 42,
+  "models": {
+    "distilbert": {
+      "macro_f1": 0.7389,
+      "macro_f1_ci95": [
+        0.7269,
+        0.7515
+      ],
+      "f1_per_class": {
+        "low": 0.8572,
+        "neutral": 0.403,
+        "high": 0.9566
+      },
+      "f1_per_class_ci95": {
+        "low": [
+          0.8369,
+          0.8706
+        ],
+        "neutral": [
+          0.3606,
+          0.4486
+        ],
+        "high": [
+          0.9511,
+          0.9641
+        ]
+      }
+    },
+    "roberta": {
+      "macro_f1": 0.7548,
+      "macro_f1_ci95": [
+        0.7433,
+        0.7672
+      ],
+      "f1_per_class": {
+        "low": 0.8708,
+        "neutral": 0.432,
+        "high": 0.9615
+      },
+      "f1_per_class_ci95": {
+        "low": [
+          0.8504,
+          0.8844
+        ],
+        "neutral": [
+          0.3922,
+          0.4772
+        ],
+        "high": [
+          0.9556,
+          0.9693
+        ]
+      },
+      "diff_macro_f1_vs_base": 0.0158,
+      "diff_macro_f1_ci95": [
+        0.0088,
+        0.021
+      ],
+      "share_draws_better_than_base": 1.0,
+      "diff_per_class_ci95": {
+        "low": [
+          0.0068,
+          0.0192
+        ],
+        "neutral": [
+          0.0132,
+          0.0401
+        ],
+        "high": [
+          0.0037,
+          0.0065
+        ]
+      },
+      "diff_per_class": {
+        "low": 0.0136,
+        "neutral": 0.029,
+        "high": 0.0049
+      }
+    }
+  }
+}
