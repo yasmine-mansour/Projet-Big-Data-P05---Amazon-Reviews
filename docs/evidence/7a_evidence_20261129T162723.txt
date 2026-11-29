@@ -1,0 +1,159 @@
+﻿
+===== 1. Git (derniers commits et etat) =====
+b12429f fix(7A): rewrite reference product queries for Spark SQL
+b96771c feat(lakehouse): add Iceberg silver and gold pipeline
+b580eec docs(g2): record intrusion annotation results
+28e0fbb feat: G3 atteinte - RoBERTa et DistilBERT contre la base, bootstrap par produit
+d9550ea feat: test d'intrus humain pour evaluer la coherence des themes (G2)
+c6d262e feat: fine-tuning DistilBERT et RoBERTa sur le lot mid, comparaison par produit (G3 partielle)
+cb3a004 docs: G3 valide (base, DistilBERT, RoBERTa, comparaison par produits)
+993c781 feat: masquage des mentions de note, controle d'imbrication de lots, orchestration du lot mid
+?? docs/evidence/
+?? scripts/collect_7a_evidence.ps1
+?? sql/50_evidence_7a.sql
+
+===== 2. Empreintes SHA256 des fichiers SQL =====
+0D62A9F1DC271187C20712BCF3B8331EE7FB8EFEBE836B693B3954F0912B8ADF  00_smoke_test.sql
+9B204F09264EC1798E21CEF4B6362691C745A673687E68E3B4C8820798A3800D  05_inspect_formats.sql
+B2D7FF17A9A3BF0C85315357E70E8A9A540267192D672717779139434873F19D  10_create_tables.sql
+7BC556444D30CFA8567C9126C47A0025948E4F8374F17E9CA3DB67767B4C4303  15_prechecks_silver.sql
+00FF1F350AF852650DFB2F21BA3E89F5524A18A77D13393818C0DE97BCE2A794  20_load_silver.sql
+3179993FB1EF91E87BE6F1201EEDC7BF286B9855EF87AEFD49EAF9C65CA99A10  25_prechecks_terms.sql
+0D21E5E540611B8882D1B43F5871D3D2BC146B714E9D6C13C3E9DF957B4F633A  26_load_terms.sql
+7AF458E1D0681E047115D2BF73EEAF67CB6D19889F3A418ED9404FA4A359FB00  27_prechecks_months.sql
+8743BCC9F16DAE1A1C645C55DB1D2DFB86B48E7D203C83FB774359518CF1FEA1  28_load_months.sql
+E07F4E541D39E617526072B1B532E42924C1D5C514717CAD3B3A272E60C2BC32  29_load_runs.sql
+788EABDECC68F3BDDEA2B0E0574D00F215A15DD061241FD81FFCE835933DF8B3  30_verify_t07.sql
+9711B5F673486EA04524870DF4B3CE72473C7251A9C082309B8A50F4FB6D542B  40_queries.sql
+C3A6B51F6BF118473FEEF394CD9597293A64C03CC21111A0AA2E46AD39881923  50_evidence_7a.sql
+
+===== 3. Conteneurs =====
+NAME                    IMAGE                 COMMAND                  SERVICE           CREATED        STATUS          PORTS
+p05-datanode-1          apache/hadoop:3.3.6   "/usr/local/bin/dumbÔÇª"   datanode          2 weeks ago    Up 19 minutes   
+p05-namenode-1          apache/hadoop:3.3.6   "/usr/local/bin/dumbÔÇª"   namenode          2 weeks ago    Up 19 minutes   0.0.0.0:9870->9870/tcp, [::]:9870->9870/tcp
+p05-nodemanager-1       apache/hadoop:3.3.6   "/usr/local/bin/dumbÔÇª"   nodemanager       2 weeks ago    Up 19 minutes   
+p05-resourcemanager-1   apache/hadoop:3.3.6   "/usr/local/bin/dumbÔÇª"   resourcemanager   2 weeks ago    Up 19 minutes   0.0.0.0:8088->8088/tcp, [::]:8088->8088/tcp
+p05-spark-1             apache/spark:3.5.3    "/opt/entrypoint.sh ÔÇª"   spark             15 hours ago   Up 19 minutes
+
+===== 4a. Journaux de 7A (logs\) =====
+7a_20261129T115601_10_create_tables.log  2594 octets
+7a_20261129T121148_15_prechecks_silver.log  2576 octets
+7a_20261129T121331_20_load_silver.log  2376 octets
+7a_20261129T122456_25_prechecks_terms.log  2469 octets
+7a_20261129T122621_26_load_terms.log  2271 octets
+7a_20261129T123559_27_prechecks_months.log  2383 octets
+7a_20261129T123742_28_load_months.log  2267 octets
+7a_20261129T123859_30_verify_t07.log  2411 octets
+7a_20261129T124034_29_load_runs.log  2208 octets
+7a_20261129T124807_40_queries.log  3546 octets
+7a_20261129T124951_40_queries.log  3183 octets
+7a_20261129T161642_50_evidence_7a.log  6146 octets
+
+===== 4b. Marqueurs de succes trouves dans les journaux =====
+7a_20261129T115601_10_create_tables.log : DDL_7A_OK	0	0	0	0	2
+7a_20261129T121148_15_prechecks_silver.log : PRECHECK_SILVER_OK	true	true	true	true	true	true	true	true	true	true	true	true	true	true	true	true	true	true	true	ratings=215877 | tokens=215877 | splits=215877 | joint=215877 | train=172043 | val=24918 | test=18916 | cible=0 | dup=0/0/0 | IDs_vides=0/0/0Time taken: 7.156 seconds, Fetched 1 row(s)
+7a_20261129T121331_20_load_silver.log : LOAD_SILVER_OK	true	true	true
+7a_20261129T122456_25_prechecks_terms.log : PRECHECK_TERMS_OK	true	true	true	true	true	true	true	true	true	true	true	true	true	mr1=1258958 | mr2=1258958 | somme_tf_mr1=4108015 | somme_jetons_silver=4108015 | erreur_max_tfidf=4.999996736643197E-7
+7a_20261129T122621_26_load_terms.log : LOAD_TERMS_OK	true	true	true
+7a_20261129T123559_27_prechecks_months.log : PRECHECK_MONTHS_OK	true	true	true	true	true	true	true	true	true	true	mr3=72950 | somme_avis=215877 | somme_notes_mr3=909202.0 | somme_notes_silver=909202.0 | ecarts=0
+7a_20261129T123742_28_load_months.log : LOAD_MONTHS_OK	true	true
+7a_20261129T123859_30_verify_t07.log : T07_OK	true	true	true	true	true	true	true	true	true	true	true
+7a_20261129T124034_29_load_runs.log : LOAD_RUNS_OK	true
+
+===== 5a. HDFS : /p05 =====
+Found 7 items
+drwxr-xr-x   - hadoop supergroup          0 2026-11-13 18:16 /p05/bronze
+drwxr-xr-x   - hadoop supergroup          0 2026-11-15 14:19 /p05/gold
+drwxr-xr-x   - hadoop supergroup          0 2026-11-29 10:50 /p05/lakehouse_inputs
+drwxr-xr-x   - hadoop supergroup          0 2026-11-11 16:22 /p05/logs
+drwxr-xr-x   - hadoop supergroup          0 2026-11-23 23:56 /p05/silver
+drwxr-xr-x   - hadoop supergroup          0 2026-11-15 14:27 /p05/test
+drwxr-xr-x   - hadoop supergroup          0 2026-11-29 10:56 /p05/warehouse
+
+===== 5b. HDFS : entrees du Lakehouse =====
+Found 1 items
+-rw-r--r--   1 hadoop supergroup    8347663 2026-11-29 10:50 /p05/lakehouse_inputs/mid_r01000/splits.tsv
+
+===== 5c. splits.tsv : nombre de lignes (wc -l) =====
+215877
+
+===== 5d. Effectifs independants des sources (wc -l ; attendu : 215877, 215877, 1258958, 1258958, 72950) =====
+/p05/silver/mid_r01000/ratings/ratings.tsv  215877
+/p05/silver/mid_r01000/tokens/tokens.tsv  215877
+/p05/gold/mr1_product_tf/run_mid_001/part-r-00000  1258958
+/p05/gold/mr2_product_tfidf/run_mid_001/part-r-00000  1258958
+/p05/gold/mr3_product_month/run_mid_001/part-r-00000  72950
+
+===== 5e. Taille des tables dans l'entrepot =====
+4.8 M   14.3 M  /p05/warehouse/gold
+30.5 K  91.6 K  /p05/warehouse/meta
+11.6 M  34.8 M  /p05/warehouse/silver
+15.4 K  46.1 K  /p05/warehouse/smoke
+
+===== 6. Requetes Iceberg en lecture seule (sql\50_evidence_7a.sql) =====
+	org.apache.iceberg#iceberg-spark-runtime-3.5_2.12;1.6.1 from central in [default]
+silver.reviews	215877
+gold.product_terms	1258958
+gold.product_month_metrics	72950
+meta.runs	4
+smoke.demo	2
+review_id           	string              	cle d avis (hachage tronque) - aucun identifiant utilisateur
+product_id          	string              	parent_asin         
+split               	string              	train, val ou test (decoupage par produit)
+month               	string              	AAAA-MM             
+rating              	decimal(2,1)        	etoiles de 1.0 a 5.0
+label3              	string              	low, neutral ou high (derive de la note)
+tokens              	string              	jetons nettoyes separes par des espaces
+silver_run          	string              	lot silver source   
+product_id          	string              	                    
+term                	string              	                    
+tf                  	bigint              	frequence brute du terme dans les avis du produit
+df                  	bigint              	nombre de produits contenant le terme
+n_products          	bigint              	N : nombre de produits du lot
+tfidf               	double              	(1 + ln(tf)) * ln((N + 1) / (df + 1))
+mr_run              	string              	                    
+silver_run          	string              	                    
+product_id          	string              	                    
+month               	string              	AAAA-MM ; un mois sans avis est absent
+n_reviews           	bigint              	                    
+rating_sum          	decimal(12,1)       	somme des etoiles (en etoiles, pas en dixiemes)
+rating_mean         	double              	                    
+n_low               	bigint              	notes 1 et 2        
+n_neutral           	bigint              	note 3              
+n_high              	bigint              	notes 4 et 5        
+mr_run              	string              	                    
+silver_run          	string              	                    
+run_id              	string              	                    
+job                 	string              	                    
+source_path         	string              	                    
+status_in_source    	string              	statut copie du manifeste du job
+rows_source         	bigint              	                    
+rows_loaded         	bigint              	                    
+target_table        	string              	                    
+silver_run          	string              	                    
+loaded_at           	timestamp           	                    
+note                	string              	                    
+gold.product_month_metrics	8152987376432161000	2026-11-29 11:37:50.244	append	72950	72950
+gold.product_terms	173700250215152821	2026-11-29 11:26:29.921	append	1258958	1258958
+meta.runs	1460414067424204480	2026-11-29 11:40:41.505	append	4	4
+silver.reviews	1926042973733732961	2026-11-29 11:13:42.562	append	215877	215877
+smoke.demo	4596486588789432949	2026-11-29 09:50:32.787	append	2	2
+run_mid_001	MR1	VALID	1258958	0	aucune	mid_r01000	2026-11-29 11:40:39.482857
+run_mid_001	MR2	VALID	1258958	1258958	lakehouse.gold.product_terms	mid_r01000	2026-11-29 11:40:39.482857
+run_mid_001	MR3	VALID	72950	72950	lakehouse.gold.product_month_metrics	mid_r01000	2026-11-29 11:40:39.482857
+mid_r01000	silver	VALID	215877	215877	lakehouse.silver.reviews	mid_r01000	2026-11-29 11:40:39.482857
+produits (silver)	9538
+somme des notes (silver)	909202.0
+somme des notes (profils mensuels)	909202.0
+somme des tf (termes)	4108015
+termes distincts	45533
+crumbs	568	33	9538	41.385948	41.38594822582162
+gap	2037	188	9538	33.799435	33.79943538912885
+
+===== 7. Memoire des conteneurs =====
+NAME                    MEM USAGE / LIMIT
+p05-spark-1             157.8MiB / 3GiB
+p05-datanode-1          406.6MiB / 1GiB
+p05-namenode-1          336.4MiB / 1GiB
+p05-resourcemanager-1   442.5MiB / 1GiB
+p05-nodemanager-1       362.9MiB / 4GiB
