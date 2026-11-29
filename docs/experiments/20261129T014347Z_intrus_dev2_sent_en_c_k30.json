@@ -1,0 +1,545 @@
+{
+  "name": "dev2_sent_en_c_k30",
+  "created_utc": "20261129T014347Z",
+  "chance_level": 0.1667,
+  "sessions": [
+    {
+      "answered": 90,
+      "items_total": 90,
+      "correct": 64,
+      "accuracy": 0.7111,
+      "ci95_wilson": [
+        0.6104,
+        0.7946
+      ],
+      "unknown": 0,
+      "median_seconds": 24.1,
+      "by_difficulty": {
+        "aleatoire": {
+          "n": 60,
+          "correct": 48,
+          "accuracy": 0.8
+        },
+        "proche": {
+          "n": 30,
+          "correct": 16,
+          "accuracy": 0.5333
+        }
+      },
+      "by_theme": {
+        "0": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "1": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "2": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "3": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "4": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "5": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "6": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "7": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "8": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "9": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333
+        },
+        "10": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "11": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333
+        },
+        "12": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333
+        },
+        "13": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "14": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "15": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "16": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333
+        },
+        "17": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "18": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "19": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333
+        },
+        "20": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "21": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "22": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "23": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333
+        },
+        "24": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "25": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "26": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "27": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "28": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "29": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "session": 1
+    },
+    {
+      "answered": 90,
+      "items_total": 90,
+      "correct": 59,
+      "accuracy": 0.6556,
+      "ci95_wilson": [
+        0.5528,
+        0.7455
+      ],
+      "unknown": 0,
+      "median_seconds": 11.7,
+      "by_difficulty": {
+        "aleatoire": {
+          "n": 60,
+          "correct": 43,
+          "accuracy": 0.7167
+        },
+        "proche": {
+          "n": 30,
+          "correct": 16,
+          "accuracy": 0.5333
+        }
+      },
+      "by_theme": {
+        "0": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "1": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "2": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "3": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "4": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "5": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "6": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "7": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "8": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "9": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "10": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333
+        },
+        "11": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "12": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333
+        },
+        "13": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "14": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "15": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "16": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "17": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "18": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "19": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333
+        },
+        "20": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "21": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "22": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "23": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333
+        },
+        "24": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "25": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333
+        },
+        "26": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "27": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "28": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "29": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "session": 2
+    },
+    {
+      "answered": 90,
+      "items_total": 90,
+      "correct": 65,
+      "accuracy": 0.7222,
+      "ci95_wilson": [
+        0.622,
+        0.8042
+      ],
+      "unknown": 0,
+      "median_seconds": 11.1,
+      "by_difficulty": {
+        "aleatoire": {
+          "n": 60,
+          "correct": 44,
+          "accuracy": 0.7333
+        },
+        "proche": {
+          "n": 30,
+          "correct": 21,
+          "accuracy": 0.7
+        }
+      },
+      "by_theme": {
+        "0": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "1": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "2": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "3": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "4": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "5": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "6": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "7": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "8": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "9": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "10": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "11": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333
+        },
+        "12": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "13": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "14": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "15": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "16": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "17": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "18": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "19": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "20": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "21": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "22": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "23": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "24": {
+          "n": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "25": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333
+        },
+        "26": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "27": {
+          "n": 3,
+          "correct": 1,
+          "accuracy": 0.3333
+        },
+        "28": {
+          "n": 3,
+          "correct": 2,
+          "accuracy": 0.6667
+        },
+        "29": {
+          "n": 3,
+          "correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "session": 3
+    }
+  ],
+  "agreement": {
+    "common_items": 90,
+    "items_compared_for_choice": 90,
+    "same_chosen_sentence_share": 0.7556,
+    "same_correctness_share": 0.8333,
+    "cohen_kappa_on_correctness": 0.6163
+  }
+}
